@@ -1,0 +1,10 @@
+{
+  "name": "Afrisabi — Free African Research",
+  "short_name": "Afrisabi",
+  "description": "A free library for African research, 1987 to today.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#18442b",
+  "theme_color": "#20663d",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
