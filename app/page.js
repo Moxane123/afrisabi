@@ -1,87 +1,66 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import research from "../data/research.json";
 import AfricaMap, { displayName } from "../components/AfricaMap";
+import Logo from "../components/Logo";
 
-const TOPICS = [
-  "All",
-  "Health",
-  "Agriculture",
-  "Education",
-  "Climate",
-  "Economy",
-  "Technology",
+const TOPICS = ["All", "Health", "Agriculture", "Education", "Climate", "Economy", "Technology"];
+const DECADES = ["All years", "1980s", "1990s", "2000s", "2010s", "2020s"];
+
+const TOPIC_CARDS = [
+  { name: "Health", blurb: "Malaria, maternal health, nutrition and the diseases Africa is solving", img: "/images/students.webp" },
+  { name: "Agriculture", blurb: "Crops, soil, fisheries and food security from African farms", img: "/images/agriculture.webp" },
+  { name: "Education", blurb: "Schools, universities and how Africa learns", img: "/images/library.webp" },
+  { name: "Climate", blurb: "Drought, coasts, energy and adapting to a changing continent", img: "/images/agriculture.webp" },
+  { name: "Economy", blurb: "Markets, mobile money and African enterprise", img: "/images/professor.webp" },
+  { name: "Technology", blurb: "AI, solar, digital payments and African innovation", img: "/images/library.webp" },
 ];
+
+const fadeUp = {
+  initial: { opacity: 0, y: 36 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-60px" },
+  transition: { duration: 0.65, ease: "easeOut" },
+};
 
 function SearchIcon() {
   return (
-    <svg
-      className="h-5 w-5 text-brand-600"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={2}
-      aria-hidden="true"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z"
-      />
+    <svg className="h-5 w-5 text-brand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
     </svg>
   );
 }
 
-function ExternalIcon() {
+function ResearchCard({ item, index = 0 }) {
   return (
-    <svg
-      className="h-4 w-4 shrink-0 text-gray-400 transition-colors group-hover:text-brand-600"
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={2}
-      aria-hidden="true"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-      />
-    </svg>
-  );
-}
-
-function ResearchCard({ item }) {
-  return (
-    <a
+    <motion.a
       href={item.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block rounded-2xl border border-brand-100 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.45, delay: (index % 4) * 0.07 }}
+      className="group relative block overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
     >
-      <div className="flex items-start justify-between gap-3">
-        <h3 className="text-base font-semibold leading-snug text-gray-900 group-hover:text-brand-800 sm:text-lg">
-          {item.title}
-        </h3>
-        <ExternalIcon />
-      </div>
+      <span className="absolute right-0 top-0 rounded-bl-2xl bg-brand-50 px-3 py-1.5 text-sm font-extrabold text-brand-800">
+        {item.year}
+      </span>
+      <h3 className="pr-14 text-base font-semibold leading-snug text-gray-900 group-hover:text-brand-800 sm:text-lg">
+        {item.title}
+      </h3>
       <p className="mt-2 text-sm text-gray-600">{item.authors.join(", ")}</p>
       <p className="mt-1 text-sm text-gray-500">
-        {item.institution} · {item.country} · {item.year}
+        {item.institution} · {item.country}
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1 rounded-full bg-brand-600 px-2.5 py-1 text-xs font-semibold text-white">
-          Free Full Text
-        </span>
-        <span className="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700 ring-1 ring-inset ring-brand-100">
-          {item.type}
-        </span>
-        <span className="rounded-full bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-200">
-          {item.topic}
-        </span>
+        <span className="rounded-full bg-brand-600 px-2.5 py-1 text-xs font-semibold text-white">Free Full Text</span>
+        <span className="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700 ring-1 ring-inset ring-brand-100">{item.type}</span>
+        <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-100">{item.topic}</span>
       </div>
-    </a>
+    </motion.a>
   );
 }
 
@@ -99,16 +78,12 @@ function TopicChips({ topic, setTopic, counts }) {
             aria-pressed={active}
             className={
               active
-                ? "rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition"
+                ? "rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-md shadow-brand-600/25 transition"
                 : "rounded-full bg-white px-4 py-2 text-sm font-medium text-gray-700 ring-1 ring-inset ring-brand-200 transition hover:bg-brand-50 hover:text-brand-800"
             }
           >
             {t}
-            {count !== null && (
-              <span className={active ? "ml-1.5 text-brand-100" : "ml-1.5 text-gray-400"}>
-                {count}
-              </span>
-            )}
+            {count !== null && <span className={active ? "ml-1.5 text-brand-100" : "ml-1.5 text-gray-400"}>{count}</span>}
           </button>
         );
       })}
@@ -134,10 +109,17 @@ function SearchBar({ query, setQuery, placeholder }) {
   );
 }
 
-function filterItems(items, query, topic) {
+function inDecade(year, decade) {
+  if (decade === "All years") return true;
+  const start = parseInt(decade, 10);
+  return year >= start && year <= start + 9;
+}
+
+function filterItems(items, query, topic, decade = "All years") {
   const q = query.trim().toLowerCase();
   return items.filter((item) => {
     if (topic !== "All" && item.topic !== topic) return false;
+    if (!inDecade(item.year, decade)) return false;
     if (!q) return true;
     return [item.title, item.authors.join(" "), item.institution, item.country, item.topic, item.type, String(item.year)]
       .join(" ")
@@ -147,17 +129,14 @@ function filterItems(items, query, topic) {
 }
 
 export default function Home() {
-  const [view, setView] = useState("overview"); // "overview" | "country"
+  const [view, setView] = useState("overview");
   const [country, setCountry] = useState(null);
-
-  // Library (all research) state
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState("All");
-
-  // Country view state
+  const [decade, setDecade] = useState("All years");
   const [countryQuery, setCountryQuery] = useState("");
   const [countryTopic, setCountryTopic] = useState("All");
-
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const topRef = useRef(null);
 
   const countsByCountry = useMemo(() => {
@@ -165,291 +144,558 @@ export default function Home() {
     for (const item of research) counts[item.country] = (counts[item.country] || 0) + 1;
     return counts;
   }, []);
+  const countriesWithResearch = useMemo(() => Object.keys(countsByCountry).sort(), [countsByCountry]);
+  const years = useMemo(() => research.map((r) => r.year), []);
+  const minYear = Math.min(...years);
+  const maxYear = Math.max(...years);
+  const decadeCounts = useMemo(() => {
+    const counts = {};
+    for (const d of DECADES.slice(1)) counts[d] = research.filter((r) => inDecade(r.year, d)).length;
+    return counts;
+  }, []);
+  const topicCounts = useMemo(() => {
+    const counts = { All: research.length };
+    for (const item of research) counts[item.topic] = (counts[item.topic] || 0) + 1;
+    return counts;
+  }, []);
 
-  const countriesWithResearch = useMemo(
-    () => Object.keys(countsByCountry).sort(),
-    [countsByCountry]
-  );
-
-  const countryItems = useMemo(
-    () => (country ? research.filter((i) => i.country === country) : []),
-    [country]
-  );
-
+  const countryItems = useMemo(() => (country ? research.filter((i) => i.country === country) : []), [country]);
   const countryTopicCounts = useMemo(() => {
     const counts = { All: countryItems.length };
     for (const item of countryItems) counts[item.topic] = (counts[item.topic] || 0) + 1;
     return counts;
   }, [countryItems]);
-
   const countryResults = useMemo(
     () => filterItems(countryItems, countryQuery, countryTopic),
     [countryItems, countryQuery, countryTopic]
   );
-
-  const libraryResults = useMemo(
-    () => filterItems(research, query, topic),
-    [query, topic]
+  const libraryResults = useMemo(() => filterItems(research, query, topic, decade), [query, topic, decade]);
+  const featured = useMemo(
+    () => [...research].sort((a, b) => a.year - b.year).slice(0, 2).concat([...research].sort((a, b) => b.year - a.year).slice(0, 2)),
+    []
   );
 
+  function scrollTop() {
+    requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }
   function openCountry(name) {
     setCountry(name);
     setCountryQuery("");
     setCountryTopic("All");
     setView("country");
-    requestAnimationFrame(() =>
-      topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
-    );
+    scrollTop();
   }
-
   function backToOverview() {
     setView("overview");
+    scrollTop();
+  }
+  function jumpToLibrary(nextTopic, nextDecade) {
+    if (nextTopic) setTopic(nextTopic);
+    if (nextDecade) setDecade(nextDecade);
+    setView("overview");
     requestAnimationFrame(() =>
-      topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+      document.getElementById("library")?.scrollIntoView({ behavior: "smooth", block: "start" })
     );
+  }
+  function onMapMove(e) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ x: -py * 10, y: px * 14 });
   }
 
   return (
     <>
-      <header className="sticky top-0 z-10 border-b border-brand-100 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <button type="button" onClick={backToOverview} className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-lg font-bold text-white">
-              A
-            </span>
-            <span className="text-xl font-bold tracking-tight text-gray-900">
-              Afri<span className="text-brand-600">sabi</span>
+      <header className="sticky top-0 z-20 border-b border-brand-100 bg-white/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2.5 sm:px-6">
+          <button type="button" onClick={backToOverview} className="flex items-center gap-2.5">
+            <Logo size={42} />
+            <span className="text-left leading-none">
+              <span className="block text-xl font-extrabold tracking-tight text-gray-900">
+                Afri<span className="text-brand-600">sabi</span>
+              </span>
+              <span className="block text-[11px] font-medium text-gray-500">Free African research</span>
             </span>
           </button>
           <nav className="flex items-center gap-1 text-sm font-medium">
-            <button
-              type="button"
-              onClick={backToOverview}
-              className={
-                view === "overview"
-                  ? "rounded-full bg-brand-50 px-3.5 py-1.5 text-brand-800"
-                  : "rounded-full px-3.5 py-1.5 text-gray-600 hover:text-brand-800"
-              }
-            >
+            <button type="button" onClick={backToOverview} className={view === "overview" ? "rounded-full bg-brand-50 px-3.5 py-1.5 text-brand-800" : "rounded-full px-3.5 py-1.5 text-gray-600 hover:text-brand-800"}>
               Overview
             </button>
-            <a
-              href="#library"
-              onClick={() => setView("overview")}
-              className="rounded-full px-3.5 py-1.5 text-gray-600 hover:text-brand-800"
-            >
-              Library
-            </a>
+            <a href="#map" onClick={() => setView("overview")} className="hidden rounded-full px-3.5 py-1.5 text-gray-600 hover:text-brand-800 sm:block">Map</a>
+            <a href="#library" onClick={() => setView("overview")} className="rounded-full px-3.5 py-1.5 text-gray-600 hover:text-brand-800">Library</a>
           </nav>
         </div>
       </header>
 
-      <main ref={topRef} className="mx-auto w-full max-w-6xl flex-1 scroll-mt-20 px-4 sm:px-6">
+      <main ref={topRef} className="w-full flex-1 scroll-mt-20">
         {view === "country" && country ? (
-          <section className="py-8 sm:py-12">
-            <button
-              type="button"
-              onClick={backToOverview}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 hover:text-brand-900"
-            >
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-              </svg>
-              Back to the map
-            </button>
-
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-              Research from <span className="text-brand-600">{displayName(country)}</span>
-            </h1>
-            <p className="mt-2 max-w-xl text-base text-gray-600">
-              {countryItems.length > 0
-                ? "Search, or pick a topic to explore free full-text research from this country."
-                : "No research from this country in the library yet. Try a neighbouring country on the map, or browse the full library below."}
-            </p>
-
-            <div className="mt-7 max-w-xl">
-              <SearchBar
-                query={countryQuery}
-                setQuery={setCountryQuery}
-                placeholder={`Search research from ${displayName(country)}…`}
-              />
-            </div>
-
-            <div className="mt-5">
-              <p className="mb-2.5 text-sm font-semibold text-gray-900">Pick a topic</p>
-              <TopicChips topic={countryTopic} setTopic={setCountryTopic} counts={countryTopicCounts} />
-            </div>
-
-            <p className="mb-4 mt-8 text-sm text-gray-500" aria-live="polite">
-              {countryResults.length} {countryResults.length === 1 ? "result" : "results"}
-              {countryTopic !== "All" ? ` in ${countryTopic}` : ""}
-              {countryQuery.trim() ? ` for “${countryQuery.trim()}”` : ""}
-            </p>
-
-            {countryResults.length > 0 ? (
-              <div className="grid gap-4 pb-16 sm:grid-cols-2">
-                {countryResults.map((item) => (
-                  <ResearchCard key={item.id} item={item} />
-                ))}
-              </div>
-            ) : (
-              <div className="mb-16 rounded-2xl border border-dashed border-brand-200 bg-brand-50 px-6 py-14 text-center">
-                <p className="text-lg font-semibold text-gray-900">Nothing here yet</p>
-                <p className="mx-auto mt-2 max-w-sm text-sm text-gray-600">
+          <section>
+            <div className="relative overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/students.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-r from-brand-900/90 via-brand-900/70 to-brand-700/40" />
+              <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+                <button type="button" onClick={backToOverview} className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/25">
+                  ← Back to the map
+                </button>
+                <motion.h1 {...fadeUp} className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+                  Research from {displayName(country)}
+                </motion.h1>
+                <p className="mt-3 max-w-xl text-base text-brand-50 sm:text-lg">
                   {countryItems.length > 0
-                    ? "Try a different topic or search term for this country."
-                    : `We have not added free research from ${displayName(country)} yet. Explore a country highlighted on the map instead.`}
+                    ? `${countryItems.length} free ${countryItems.length === 1 ? "publication" : "publications"} from ${Math.min(...countryItems.map((i) => i.year))} to ${Math.max(...countryItems.map((i) => i.year))}. Search, or pick a topic.`
+                    : "No research from this country in the library yet. It is coming as the catalogue grows."}
                 </p>
-                <div className="mt-5 flex flex-wrap justify-center gap-2">
-                  <button
-                    type="button"
-                    onClick={backToOverview}
-                    className="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"
-                  >
-                    Back to the map
-                  </button>
-                  {countryItems.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCountryQuery("");
-                        setCountryTopic("All");
-                      }}
-                      className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-brand-800 ring-1 ring-inset ring-brand-200 transition hover:bg-brand-50"
-                    >
-                      Clear search and topics
-                    </button>
-                  )}
-                </div>
               </div>
-            )}
-          </section>
-        ) : (
-          <>
-            <section className="py-10 text-center sm:py-14">
-              <h1 className="mx-auto max-w-2xl text-3xl font-bold leading-tight tracking-tight text-gray-900 sm:text-5xl">
-                Free African research,{" "}
-                <span className="text-brand-600">open to everyone</span>
-              </h1>
-              <p className="mx-auto mt-4 max-w-xl text-base text-gray-600 sm:text-lg">
-                Start with the map. Tap a country to explore its free full-text
-                papers, theses and journals by topic. No paywalls, no sign-up.
-              </p>
-              <div className="mx-auto mt-8 grid max-w-md grid-cols-3 gap-3 text-center">
-                <div className="rounded-2xl bg-brand-50 px-3 py-4 ring-1 ring-inset ring-brand-100">
-                  <p className="text-2xl font-bold text-brand-800">{research.length}</p>
-                  <p className="text-xs font-medium text-gray-500">Research items</p>
-                </div>
-                <div className="rounded-2xl bg-brand-50 px-3 py-4 ring-1 ring-inset ring-brand-100">
-                  <p className="text-2xl font-bold text-brand-800">{countriesWithResearch.length}</p>
-                  <p className="text-xs font-medium text-gray-500">Countries</p>
-                </div>
-                <div className="rounded-2xl bg-brand-50 px-3 py-4 ring-1 ring-inset ring-brand-100">
-                  <p className="text-2xl font-bold text-brand-800">{TOPICS.length - 1}</p>
-                  <p className="text-xs font-medium text-gray-500">Topics</p>
-                </div>
-              </div>
-            </section>
+            </div>
 
-            <section aria-label="Overview map" className="pb-4">
-              <div className="rounded-3xl border border-brand-100 bg-white p-4 shadow-sm sm:p-6">
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
-                  <h2 className="text-lg font-bold text-gray-900">Overview</h2>
-                  <p className="text-sm text-gray-500">Tap a country to explore its research</p>
-                </div>
-                <div className="mx-auto max-w-2xl">
-                  <AfricaMap counts={countsByCountry} selected={country} onSelect={openCountry} />
-                </div>
-                <div className="mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs text-gray-500">
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="h-3 w-3 rounded-sm bg-brand-300 ring-1 ring-brand-200" />
-                    Research available
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="h-3 w-3 rounded-sm bg-[#e7f0e9] ring-1 ring-brand-100" />
-                    Coming soon
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-5">
-                <p className="mb-2.5 text-sm font-semibold text-gray-900">
-                  Or jump straight to a country with research
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {countriesWithResearch.map((name) => (
-                    <button
-                      key={name}
-                      type="button"
-                      onClick={() => openCountry(name)}
-                      className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-gray-700 ring-1 ring-inset ring-brand-200 transition hover:bg-brand-600 hover:text-white"
-                    >
-                      {displayName(name)}
-                      <span className="ml-1.5 text-xs opacity-60">{countsByCountry[name]}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            <section id="library" className="scroll-mt-24 py-12">
-              <h2 className="text-2xl font-bold tracking-tight text-gray-900">Library</h2>
-              <p className="mt-1.5 text-base text-gray-600">
-                Search everything, across all countries and topics.
-              </p>
-              <div className="mt-6 max-w-xl">
-                <SearchBar
-                  query={query}
-                  setQuery={setQuery}
-                  placeholder="Search by title, author, institution or country…"
-                />
+            <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+              <div className="max-w-xl">
+                <SearchBar query={countryQuery} setQuery={setCountryQuery} placeholder={`Search research from ${displayName(country)}…`} />
               </div>
               <div className="mt-5">
-                <TopicChips topic={topic} setTopic={setTopic} />
+                <p className="mb-2.5 text-sm font-semibold text-gray-900">Pick a topic</p>
+                <TopicChips topic={countryTopic} setTopic={setCountryTopic} counts={countryTopicCounts} />
               </div>
               <p className="mb-4 mt-8 text-sm text-gray-500" aria-live="polite">
-                {libraryResults.length} {libraryResults.length === 1 ? "result" : "results"}
-                {topic !== "All" ? ` in ${topic}` : ""}
-                {query.trim() ? ` for “${query.trim()}”` : ""}
+                {countryResults.length} {countryResults.length === 1 ? "result" : "results"}
+                {countryTopic !== "All" ? ` in ${countryTopic}` : ""}
+                {countryQuery.trim() ? ` for “${countryQuery.trim()}”` : ""}
               </p>
-              {libraryResults.length > 0 ? (
-                <div className="grid gap-4 pb-4 sm:grid-cols-2">
-                  {libraryResults.map((item) => (
-                    <ResearchCard key={item.id} item={item} />
+              {countryResults.length > 0 ? (
+                <div className="grid gap-4 pb-16 sm:grid-cols-2">
+                  {countryResults.map((item, i) => (
+                    <ResearchCard key={item.id} item={item} index={i} />
                   ))}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-dashed border-brand-200 bg-brand-50 px-6 py-14 text-center">
-                  <p className="text-lg font-semibold text-gray-900">No research found</p>
+                <div className="mb-16 rounded-3xl border border-dashed border-brand-200 bg-brand-50 px-6 py-14 text-center">
+                  <p className="text-lg font-semibold text-gray-900">Nothing here yet</p>
                   <p className="mx-auto mt-2 max-w-sm text-sm text-gray-600">
-                    Try a different search term, or clear the topic filter.
+                    {countryItems.length > 0
+                      ? "Try a different topic or search term for this country."
+                      : `We have not added free research from ${displayName(country)} yet. Explore a highlighted country on the map instead.`}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setQuery("");
-                      setTopic("All");
-                    }}
-                    className="mt-5 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"
-                  >
-                    Clear search and filters
+                  <button type="button" onClick={backToOverview} className="mt-5 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700">
+                    Back to the map
                   </button>
                 </div>
               )}
+            </div>
+          </section>
+        ) : (
+          <>
+            {/* HERO */}
+            <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white">
+              <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-200/40 blur-3xl" />
+              <div className="pointer-events-none absolute -left-32 top-64 h-80 w-80 rounded-full bg-amber-200/40 blur-3xl" />
+              <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-12 sm:px-6 lg:grid-cols-2 lg:pt-20">
+                <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-wide text-brand-800 ring-1 ring-brand-200">
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-brand-500" />
+                    {minYear} to {maxYear} · {research.length} publications · {countriesWithResearch.length} countries
+                  </span>
+                  <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-gray-900 sm:text-6xl">
+                    Africa is researching.
+                    <span className="text-shine block">Afrisabi makes it findable.</span>
+                  </h1>
+                  <p className="mt-5 max-w-lg text-base leading-relaxed text-gray-600 sm:text-lg">
+                    Every published paper by African minds, for African people, from {minYear} to today,
+                    in one free library. Tap a country on the map, pick a topic, read the full text.
+                    No sign-up. No paywall.
+                  </p>
+                  <div className="mt-7 flex flex-wrap gap-3">
+                    <a href="#map" className="rounded-full bg-brand-600 px-7 py-3.5 text-base font-bold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700">
+                      Explore the map
+                    </a>
+                    <a href="#library" className="rounded-full bg-white px-7 py-3.5 text-base font-bold text-brand-800 ring-1 ring-inset ring-brand-200 transition hover:bg-brand-50">
+                      Search the library
+                    </a>
+                  </div>
+                  <div className="mt-9 grid max-w-md grid-cols-3 gap-3">
+                    {[
+                      [research.length, "Publications"],
+                      [countriesWithResearch.length, "Countries"],
+                      [`${maxYear - minYear}+`, "Years of research"],
+                    ].map(([value, label]) => (
+                      <div key={label} className="rounded-2xl bg-white px-3 py-4 text-center shadow-sm ring-1 ring-brand-100">
+                        <p className="text-2xl font-extrabold text-brand-800">{value}</p>
+                        <p className="text-xs font-medium text-gray-500">{label}</p>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.8, delay: 0.15 }}
+                  className="relative"
+                >
+                  <div className="animate-floaty overflow-hidden rounded-[2rem] shadow-2xl shadow-brand-900/25 ring-1 ring-brand-100">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/images/library.webp" alt="African scholars studying in a university library" className="aspect-[4/3] w-full object-cover" />
+                  </div>
+                  <div className="absolute -bottom-8 -left-4 hidden w-56 overflow-hidden rounded-3xl shadow-xl ring-4 ring-white sm:block">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/images/students.webp" alt="African students reading together" className="aspect-[4/3] w-full object-cover" />
+                  </div>
+                  <div className="absolute -right-3 -top-5 rounded-2xl bg-white px-4 py-3 shadow-xl ring-1 ring-brand-100">
+                    <p className="text-xs font-medium text-gray-500">Oldest paper</p>
+                    <p className="text-xl font-extrabold text-brand-800">{minYear}</p>
+                  </div>
+                </motion.div>
+              </div>
+
+              <div className="relative overflow-hidden border-y border-brand-100 bg-brand-900 py-3">
+                <div className="animate-marquee flex w-max gap-10 whitespace-nowrap text-sm font-bold uppercase tracking-widest text-brand-100">
+                  {[0, 1].map((copy) => (
+                    <span key={copy} className="flex gap-10">
+                      {[...TOPICS.slice(1), ...countriesWithResearch.slice(0, 8)].map((word) => (
+                        <span key={`${copy}-${word}`}>{word} <span className="text-amber-400">✦</span></span>
+                      ))}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* ABOUT / OVERVIEW */}
+            <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+              <div className="grid items-center gap-10 lg:grid-cols-2">
+                <motion.div {...fadeUp} className="relative order-2 lg:order-1">
+                  <div className="overflow-hidden rounded-[2rem] shadow-xl ring-1 ring-brand-100">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/images/professor.webp" alt="An African professor teaching students" className="aspect-[4/3] w-full object-cover" />
+                  </div>
+                  <div className="absolute -bottom-6 right-6 max-w-[240px] rounded-2xl bg-brand-900 p-4 text-white shadow-xl">
+                    <p className="text-sm font-semibold leading-snug">“To understand our future, we must be able to read our past.”</p>
+                  </div>
+                </motion.div>
+                <motion.div {...fadeUp} className="order-1 lg:order-2">
+                  <p className="text-sm font-bold uppercase tracking-widest text-brand-600">Overview</p>
+                  <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    This is Afrisabi.
+                  </h2>
+                  <p className="mt-4 leading-relaxed text-gray-600">
+                    Anywhere in the world, whenever research has been published by an African person,
+                    for African people, it belongs here. Famous papers and forgotten ones. Publications
+                    as old as {minYear} and papers published this year. All of it, in Afrisabi, so we can
+                    understand our past and build our future on it.
+                  </p>
+                  <p className="mt-3 leading-relaxed text-gray-600">
+                    The catalogue grows with time, country by country, decade by decade, until the whole
+                    continent's knowledge has one front door, and it is free for everyone.
+                  </p>
+                  <div className="mt-7 grid gap-4 sm:grid-cols-3">
+                    {[
+                      ["🗺️", "Map first", "Start from the continent itself, not a search box"],
+                      ["📚", "1987 to today", "History and the newest research, side by side"],
+                      ["🔓", "Always free", "No sign-up, no paywall, on any phone"],
+                    ].map(([icon, title, blurb]) => (
+                      <div key={title} className="rounded-2xl bg-brand-50 p-4 ring-1 ring-inset ring-brand-100">
+                        <p className="text-2xl">{icon}</p>
+                        <p className="mt-2 font-bold text-gray-900">{title}</p>
+                        <p className="mt-1 text-sm leading-snug text-gray-600">{blurb}</p>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              </div>
+            </section>
+
+            {/* MAP */}
+            <section id="map" className="scroll-mt-24 bg-gradient-to-b from-white via-brand-50/70 to-white py-16">
+              <div className="mx-auto max-w-6xl px-4 sm:px-6">
+                <motion.div {...fadeUp} className="text-center">
+                  <p className="text-sm font-bold uppercase tracking-widest text-brand-600">The continent, clickable</p>
+                  <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Tap a country. Enter its research.
+                  </h2>
+                  <p className="mx-auto mt-3 max-w-xl text-gray-600">
+                    Countries named on their territories, glowing where research is waiting.
+                    Move your finger or mouse and the map moves with you.
+                  </p>
+                </motion.div>
+
+                <motion.div {...fadeUp} className="mt-10" style={{ perspective: 1400 }}>
+                  <div
+                    onPointerMove={onMapMove}
+                    onPointerLeave={() => setTilt({ x: 0, y: 0 })}
+                    className="map-3d relative mx-auto max-w-3xl rounded-[2.5rem] border border-brand-100 bg-white p-4 shadow-2xl shadow-brand-900/10 sm:p-8"
+                    style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
+                  >
+                    <div className="pointer-events-none absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-brand-50/80 via-transparent to-amber-50/60" />
+                    <div className="relative">
+                      <AfricaMap counts={countsByCountry} selected={country} onSelect={openCountry} />
+                    </div>
+                    <div className="relative mt-2 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs text-gray-500">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="h-3 w-3 animate-pulse rounded-sm bg-brand-300 ring-1 ring-brand-200" />
+                        Research available
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="h-3 w-3 rounded-sm bg-[#e7f0e9] ring-1 ring-brand-100" />
+                        Coming soon
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
+
+                <motion.div {...fadeUp} className="mt-8">
+                  <p className="mb-2.5 text-center text-sm font-semibold text-gray-900">
+                    Or jump straight to a country with research
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-2">
+                    {countriesWithResearch.map((name) => (
+                      <button
+                        key={name}
+                        type="button"
+                        onClick={() => openCountry(name)}
+                        className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-gray-700 shadow-sm ring-1 ring-inset ring-brand-200 transition hover:-translate-y-0.5 hover:bg-brand-600 hover:text-white"
+                      >
+                        {displayName(name)}
+                        <span className="ml-1.5 text-xs opacity-60">{countsByCountry[name]}</span>
+                      </button>
+                    ))}
+                  </div>
+                </motion.div>
+              </div>
+            </section>
+
+            {/* HOW IT WORKS */}
+            <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+              <motion.h2 {...fadeUp} className="text-center text-3xl font-extrabold tracking-tight text-gray-900">
+                How Afrisabi works
+              </motion.h2>
+              <div className="mt-10 grid gap-5 md:grid-cols-3">
+                {[
+                  ["1", "Tap your country", "The map is the navigation. Egypt, Nigeria, Kenya, anywhere your curiosity lives.", "/images/students.webp"],
+                  ["2", "Pick a topic", "Health, Agriculture, Education, Climate, Economy, Technology, with counts for that country.", "/images/agriculture.webp"],
+                  ["3", "Read it free", "Title, authors, institution, year, and a green Free Full Text badge. One tap opens the paper.", "/images/library.webp"],
+                ].map(([step, title, blurb, img], i) => (
+                  <motion.div
+                    key={step}
+                    initial={{ opacity: 0, y: 36 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: i * 0.12 }}
+                    className="group overflow-hidden rounded-[2rem] bg-white shadow-md ring-1 ring-brand-100 transition hover:-translate-y-1.5 hover:shadow-2xl"
+                  >
+                    <div className="relative overflow-hidden">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={img} alt="" className="aspect-[16/9] w-full object-cover transition duration-700 group-hover:scale-110" />
+                      <span className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-brand-600 text-lg font-extrabold text-white shadow-lg">
+                        {step}
+                      </span>
+                    </div>
+                    <div className="p-6">
+                      <h3 className="text-xl font-extrabold text-gray-900">{title}</h3>
+                      <p className="mt-2 leading-relaxed text-gray-600">{blurb}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </section>
+
+            {/* TOPICS */}
+            <section className="bg-brand-900 py-16">
+              <div className="mx-auto max-w-6xl px-4 sm:px-6">
+                <motion.div {...fadeUp} className="flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <p className="text-sm font-bold uppercase tracking-widest text-amber-400">Explore by topic</p>
+                    <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                      What is Africa researching?
+                    </h2>
+                  </div>
+                  <p className="max-w-sm text-brand-100">
+                    Six fields, one continent, {maxYear - minYear} years of questions and answers.
+                  </p>
+                </motion.div>
+                <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {TOPIC_CARDS.map((card, i) => (
+                    <motion.button
+                      key={card.name}
+                      type="button"
+                      onClick={() => jumpToLibrary(card.name)}
+                      initial={{ opacity: 0, y: 36 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.55, delay: (i % 3) * 0.1 }}
+                      className="group relative overflow-hidden rounded-[2rem] text-left shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={card.img} alt="" className="aspect-[16/10] w-full object-cover transition duration-700 group-hover:scale-110" />
+                      <span className="absolute inset-0 bg-gradient-to-t from-brand-950/90 via-brand-900/30 to-transparent" />
+                      <span className="absolute inset-x-0 bottom-0 p-6">
+                        <span className="flex items-center justify-between">
+                          <span className="text-2xl font-extrabold text-white">{card.name}</span>
+                          <span className="rounded-full bg-amber-400 px-3 py-1 text-sm font-extrabold text-brand-950">
+                            {topicCounts[card.name] || 0}
+                          </span>
+                        </span>
+                        <span className="mt-1.5 block text-sm leading-snug text-brand-50">{card.blurb}</span>
+                      </span>
+                    </motion.button>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* TIMELINE */}
+            <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+              <motion.div {...fadeUp} className="text-center">
+                <p className="text-sm font-bold uppercase tracking-widest text-brand-600">Through the decades</p>
+                <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                  From {minYear} to today
+                </h2>
+                <p className="mx-auto mt-3 max-w-xl text-gray-600">
+                  Old publications and new ones, together. Tap a decade to read that era.
+                </p>
+              </motion.div>
+              <div className="relative mt-12">
+                <div className="absolute left-0 right-0 top-6 hidden h-1 rounded-full bg-gradient-to-r from-brand-200 via-brand-400 to-amber-400 md:block" />
+                <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
+                  {DECADES.slice(1).map((d, i) => (
+                    <motion.button
+                      key={d}
+                      type="button"
+                      onClick={() => jumpToLibrary(null, d)}
+                      initial={{ opacity: 0, y: 30 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: i * 0.1 }}
+                      className="group relative rounded-3xl bg-white p-5 pt-12 text-center shadow-sm ring-1 ring-brand-100 transition hover:-translate-y-1.5 hover:shadow-xl"
+                    >
+                      <span className="absolute left-1/2 top-3.5 h-5 w-5 -translate-x-1/2 rounded-full border-4 border-white bg-brand-500 shadow group-hover:bg-amber-400" />
+                      <span className="block text-2xl font-extrabold text-gray-900">{d}</span>
+                      <span className="mt-1 block text-sm text-gray-500">
+                        {decadeCounts[d]} {decadeCounts[d] === 1 ? "publication" : "publications"}
+                      </span>
+                    </motion.button>
+                  ))}
+                </div>
+              </div>
+
+              <motion.h3 {...fadeUp} className="mt-14 text-xl font-extrabold text-gray-900">
+                Oldest and newest in the library
+              </motion.h3>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                {featured.map((item, i) => (
+                  <ResearchCard key={item.id} item={item} index={i} />
+                ))}
+              </div>
+            </section>
+
+            {/* LIBRARY */}
+            <section id="library" className="scroll-mt-24 bg-gradient-to-b from-white to-brand-50/70 py-16">
+              <div className="mx-auto max-w-6xl px-4 sm:px-6">
+                <motion.div {...fadeUp}>
+                  <p className="text-sm font-bold uppercase tracking-widest text-brand-600">The library</p>
+                  <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Search everything
+                  </h2>
+                  <p className="mt-2 max-w-xl text-gray-600">
+                    Across all countries, topics and decades, from {minYear} to {maxYear}.
+                  </p>
+                </motion.div>
+                <div className="mt-7 max-w-xl">
+                  <SearchBar query={query} setQuery={setQuery} placeholder="Search by title, author, institution or country…" />
+                </div>
+                <div className="mt-5">
+                  <TopicChips topic={topic} setTopic={setTopic} counts={topicCounts} />
+                </div>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {DECADES.map((d) => (
+                    <button
+                      key={d}
+                      type="button"
+                      onClick={() => setDecade(d)}
+                      aria-pressed={decade === d}
+                      className={
+                        decade === d
+                          ? "rounded-full bg-amber-400 px-4 py-1.5 text-sm font-bold text-brand-950 shadow transition"
+                          : "rounded-full bg-white px-4 py-1.5 text-sm font-medium text-gray-600 ring-1 ring-inset ring-amber-200 transition hover:bg-amber-50"
+                      }
+                    >
+                      {d}
+                    </button>
+                  ))}
+                </div>
+                <p className="mb-4 mt-8 text-sm text-gray-500" aria-live="polite">
+                  {libraryResults.length} {libraryResults.length === 1 ? "result" : "results"}
+                  {topic !== "All" ? ` in ${topic}` : ""}
+                  {decade !== "All years" ? ` from the ${decade}` : ""}
+                  {query.trim() ? ` for “${query.trim()}”` : ""}
+                </p>
+                {libraryResults.length > 0 ? (
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {libraryResults.map((item, i) => (
+                      <ResearchCard key={item.id} item={item} index={i} />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="rounded-3xl border border-dashed border-brand-200 bg-brand-50 px-6 py-14 text-center">
+                    <p className="text-lg font-semibold text-gray-900">No research found</p>
+                    <p className="mx-auto mt-2 max-w-sm text-sm text-gray-600">
+                      Try a different search, topic or decade. The catalogue grows with time.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuery("");
+                        setTopic("All");
+                        setDecade("All years");
+                      }}
+                      className="mt-5 rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"
+                    >
+                      Clear search and filters
+                    </button>
+                  </div>
+                )}
+              </div>
             </section>
           </>
         )}
       </main>
 
-      <footer className="border-t border-brand-100 bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-center text-sm text-gray-500 sm:flex-row sm:px-6 sm:text-left">
-          <p>
-            <span className="font-semibold text-gray-900">
-              Afri<span className="text-brand-600">sabi</span>
-            </span>{" "}
-            — a simple library for free African research.
-          </p>
-          <p>Every item links to its free full text.</p>
+      <footer className="bg-brand-950 text-brand-100">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
+          <div>
+            <div className="flex items-center gap-2.5">
+              <Logo size={44} />
+              <span className="text-2xl font-extrabold text-white">
+                Afri<span className="text-brand-300">sabi</span>
+              </span>
+            </div>
+            <p className="mt-4 max-w-xs leading-relaxed text-brand-200">
+              A free library for African research, from {minYear} to today.
+              Understand our past. Build our future.
+            </p>
+          </div>
+          <div>
+            <p className="font-bold text-white">Explore</p>
+            <ul className="mt-3 space-y-2 text-brand-200">
+              <li><a href="#map" onClick={() => setView("overview")} className="hover:text-white">The map</a></li>
+              <li><a href="#library" onClick={() => setView("overview")} className="hover:text-white">The library</a></li>
+              {TOPICS.slice(1, 4).map((t) => (
+                <li key={t}>
+                  <button type="button" onClick={() => jumpToLibrary(t)} className="hover:text-white">{t} research</button>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="font-bold text-white">Built in public</p>
+            <ul className="mt-3 space-y-2 text-brand-200">
+              <li><a href="https://x.com/banji_io" target="_blank" rel="noopener noreferrer" className="hover:text-white">X · @banji_io</a></li>
+              <li><a href="https://github.com/Moxane123/afrisabi" target="_blank" rel="noopener noreferrer" className="hover:text-white">GitHub · Moxane123/afrisabi</a></li>
+              <li>Built for Zura Hack · #zurahack</li>
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-white/10 py-5 text-center text-sm text-brand-300">
+          Afrisabi · Free African research, open to everyone
         </div>
       </footer>
     </>
