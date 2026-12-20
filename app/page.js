@@ -1,8 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import research from "../data/research.json";
 import AfricaMap, { displayName } from "../components/AfricaMap";
 import Logo from "../components/Logo";
 
@@ -17,6 +16,45 @@ const TOPIC_CARDS = [
   { name: "Economy", blurb: "Markets, mobile money and African enterprise", img: "/images/professor.webp" },
   { name: "Technology", blurb: "AI, solar, digital payments and African innovation", img: "/images/library.webp" },
 ];
+
+
+const LANGS = {
+  EN: { overview: "Overview", library: "Library", map: "Map", saved: "Saved",
+        hero: "Africa is researching.", heroAccent: "Afrisabi makes it findable.",
+        explore: "Explore the map", searchLib: "Search the library" },
+  FR: { overview: "Aperçu", library: "Bibliothèque", map: "Carte", saved: "Enregistrés",
+        hero: "L'Afrique fait de la recherche.", heroAccent: "Afrisabi la rend trouvable.",
+        explore: "Explorer la carte", searchLib: "Chercher dans la bibliothèque" },
+  AR: { overview: "نظرة عامة", library: "المكتبة", map: "الخريطة", saved: "المحفوظة",
+        hero: "أفريقيا تبحث.", heroAccent: "أفريسابي يجعل البحث سهل العثور عليه.",
+        explore: "استكشف الخريطة", searchLib: "ابحث في المكتبة" },
+  SW: { overview: "Muhtasari", library: "Maktaba", map: "Ramani", saved: "Zilizohifadhiwa",
+        hero: "Afrika inafanya utafiti.", heroAccent: "Afrisabi inaifanya ipatikane.",
+        explore: "Chunguza ramani", searchLib: "Tafuta maktabani" },
+  HA: { overview: "Bayani", library: "Laburare", map: "Taswira", saved: "Ajiye",
+        hero: "Afirka tana bincike.", heroAccent: "Afrisabi yana sa a same shi.",
+        explore: "Bincika taswira", searchLib: "Bincika laburare" },
+};
+
+const SYNONYMS = {
+  maize: ["corn", "crop", "farm", "farming", "drought"],
+  corn: ["maize", "crop"], farm: ["agriculture", "crop", "maize", "soil"],
+  farming: ["agriculture", "crop", "soil"], sick: ["disease", "health", "malaria"],
+  illness: ["disease", "health"], school: ["education", "learning", "students"],
+  schools: ["education", "learning"], money: ["economy", "finance", "mobile money", "payments"],
+  rain: ["climate", "drought", "flooding", "water"], water: ["irrigation", "climate", "nile"],
+  phone: ["mobile", "digital", "technology"], ai: ["artificial intelligence", "technology"],
+  kids: ["children", "maternal", "nutrition"], children: ["maternal", "nutrition", "health"],
+};
+
+function plainSummary(item) {
+  return `In ${item.year}, researchers at ${item.institution} in ${item.country} published this ${item.type.toLowerCase()} on ${item.topic.toLowerCase()}: "${item.title}". It is part of Afrisabi's ${item.topic} collection from ${item.country}, and the full text is one tap away.`;
+}
+
+function bibtex(item) {
+  const key = (item.authors[0] || "afrisabi").split(" ").pop().toLowerCase() + item.year;
+  return `@article{${key},\n  title = {${item.title}},\n  author = {${item.authors.join(" and ")}},\n  year = {${item.year}},\n  url = {${item.url}}\n}`;
+}
 
 const fadeUp = {
   initial: { opacity: 0, y: 36 },
@@ -33,34 +71,76 @@ function SearchIcon() {
   );
 }
 
-function ResearchCard({ item, index = 0 }) {
+function ResearchCard({ item, index = 0, saved, onToggleSave, onSearch }) {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   return (
-    <motion.a
-      href={item.url}
-      target="_blank"
-      rel="noopener noreferrer"
+    <motion.article
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.45, delay: (index % 4) * 0.07 }}
-      className="group relative block overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+      className="group relative overflow-hidden rounded-3xl border border-brand-100 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-brand-300 hover:shadow-xl"
     >
       <span className="absolute right-0 top-0 rounded-bl-2xl bg-brand-50 px-3 py-1.5 text-sm font-extrabold text-brand-800">
         {item.year}
       </span>
-      <h3 className="pr-14 text-base font-semibold leading-snug text-gray-900 group-hover:text-brand-800 sm:text-lg">
-        {item.title}
-      </h3>
-      <p className="mt-2 text-sm text-gray-600">{item.authors.join(", ")}</p>
+      <a href={item.url} target="_blank" rel="noopener noreferrer" className="block pr-14">
+        <h3 className="text-base font-semibold leading-snug text-gray-900 group-hover:text-brand-800 sm:text-lg">
+          {item.title}
+        </h3>
+      </a>
+      <p className="mt-2 text-sm text-gray-600">
+        {item.authors.map((a, i) => (
+          <span key={a}>
+            {i > 0 && ", "}
+            <button type="button" onClick={() => onSearch && onSearch(a)} className="hover:text-brand-700 hover:underline">{a}</button>
+          </span>
+        ))}
+      </p>
       <p className="mt-1 text-sm text-gray-500">
-        {item.institution} · {item.country}
+        <button type="button" onClick={() => onSearch && onSearch(item.institution)} className="hover:text-brand-700 hover:underline">
+          {item.institution}
+        </button>{" "}
+        · {item.country}
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-brand-600 px-2.5 py-1 text-xs font-semibold text-white">Free Full Text</span>
+        <span className="rounded-full bg-brand-600 px-2.5 py-1 text-xs font-semibold text-white">
+          {item.openAccess ? "Verified Free Full Text" : "Free Full Text"}
+        </span>
         <span className="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700 ring-1 ring-inset ring-brand-100">{item.type}</span>
         <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-100">{item.topic}</span>
       </div>
-    </motion.a>
+      {open && (
+        <p className="mt-4 rounded-2xl bg-brand-50 p-4 text-sm leading-relaxed text-gray-700">
+          {plainSummary(item)}
+        </p>
+      )}
+      <div className="mt-4 flex flex-wrap gap-2 border-t border-brand-50 pt-4">
+        <button type="button" onClick={() => setOpen(!open)} className="rounded-full bg-brand-50 px-3.5 py-1.5 text-xs font-bold text-brand-800 transition hover:bg-brand-100">
+          {open ? "Hide summary" : "Plain-language summary"}
+        </button>
+        <button
+          type="button"
+          onClick={() => onToggleSave && onToggleSave(item.id)}
+          aria-pressed={saved}
+          className={saved
+            ? "rounded-full bg-amber-400 px-3.5 py-1.5 text-xs font-bold text-brand-950 transition"
+            : "rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-gray-700 ring-1 ring-inset ring-brand-200 transition hover:bg-brand-50"}
+        >
+          {saved ? "★ Saved" : "☆ Save"}
+        </button>
+        <button
+          type="button"
+          onClick={async () => {
+            try { await navigator.clipboard.writeText(bibtex(item)); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch {}
+          }}
+          className="rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-gray-700 ring-1 ring-inset ring-brand-200 transition hover:bg-brand-50"
+        >
+          {copied ? "Citation copied ✓" : "Copy citation"}
+        </button>
+      </div>
+    </motion.article>
   );
 }
 
@@ -121,14 +201,23 @@ function filterItems(items, query, topic, decade = "All years") {
     if (topic !== "All" && item.topic !== topic) return false;
     if (!inDecade(item.year, decade)) return false;
     if (!q) return true;
-    return [item.title, item.authors.join(" "), item.institution, item.country, item.topic, item.type, String(item.year)]
+    const haystack = [item.title, item.authors.join(" "), item.institution, item.country, item.topic, item.type, String(item.year)]
       .join(" ")
-      .toLowerCase()
-      .includes(q);
+      .toLowerCase();
+    const terms = [q, ...(SYNONYMS[q] || []), ...q.split(/\s+/).flatMap((w) => SYNONYMS[w] || [])];
+    return terms.some((t) => haystack.includes(t));
   });
 }
 
 export default function Home() {
+  const [research, setResearch] = useState([]);
+  useEffect(() => {
+    fetch("/data/index.json")
+      .then((r) => r.json())
+      .then(({ parts }) => Promise.all(parts.map((part) => fetch(`/data/${part}`).then((r) => r.json()))))
+      .then((chunks) => setResearch(chunks.flat()))
+      .catch(() => {});
+  }, []);
   const [view, setView] = useState("overview");
   const [country, setCountry] = useState(null);
   const [query, setQuery] = useState("");
@@ -137,29 +226,64 @@ export default function Home() {
   const [countryQuery, setCountryQuery] = useState("");
   const [countryTopic, setCountryTopic] = useState("All");
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [savedIds, setSavedIds] = useState([]);
+  const [showSaved, setShowSaved] = useState(false);
+  const [lang, setLang] = useState("EN");
+  const [follows, setFollows] = useState([]);
+  const [submitForm, setSubmitForm] = useState({ title: "", authors: "", institution: "", country: "", year: "", topic: "Health", url: "" });
+  const [submitted, setSubmitted] = useState(false);
+  const t = LANGS[lang];
+
+  useEffect(() => {
+    try {
+      setSavedIds(JSON.parse(localStorage.getItem("afrisabi-saved") || "[]"));
+      setFollows(JSON.parse(localStorage.getItem("afrisabi-follows") || "[]"));
+    } catch {}
+  }, []);
+  function toggleSave(id) {
+    setSavedIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      try { localStorage.setItem("afrisabi-saved", JSON.stringify(next)); } catch {}
+      return next;
+    });
+  }
+  function toggleFollow(name) {
+    setFollows((prev) => {
+      const next = prev.includes(name) ? prev.filter((x) => x !== name) : [...prev, name];
+      try { localStorage.setItem("afrisabi-follows", JSON.stringify(next)); } catch {}
+      return next;
+    });
+  }
+  function searchLibrary(term) {
+    setQuery(term);
+    setTopic("All");
+    setDecade("All years");
+    setShowSaved(false);
+    jumpToLibrary();
+  }
   const topRef = useRef(null);
 
   const countsByCountry = useMemo(() => {
     const counts = {};
     for (const item of research) counts[item.country] = (counts[item.country] || 0) + 1;
     return counts;
-  }, []);
+  }, [research]);
   const countriesWithResearch = useMemo(() => Object.keys(countsByCountry).sort(), [countsByCountry]);
-  const years = useMemo(() => research.map((r) => r.year), []);
-  const minYear = Math.min(...years);
-  const maxYear = Math.max(...years);
+  const years = useMemo(() => research.map((r) => r.year), [research]);
+  const minYear = years.length ? Math.min(...years) : 1987;
+  const maxYear = years.length ? Math.max(...years) : 2026;
   const decadeCounts = useMemo(() => {
     const counts = {};
     for (const d of DECADES.slice(1)) counts[d] = research.filter((r) => inDecade(r.year, d)).length;
     return counts;
-  }, []);
+  }, [research]);
   const topicCounts = useMemo(() => {
     const counts = { All: research.length };
     for (const item of research) counts[item.topic] = (counts[item.topic] || 0) + 1;
     return counts;
-  }, []);
+  }, [research]);
 
-  const countryItems = useMemo(() => (country ? research.filter((i) => i.country === country) : []), [country]);
+  const countryItems = useMemo(() => (country ? research.filter((i) => i.country === country) : []), [country, research]);
   const countryTopicCounts = useMemo(() => {
     const counts = { All: countryItems.length };
     for (const item of countryItems) counts[item.topic] = (counts[item.topic] || 0) + 1;
@@ -169,10 +293,18 @@ export default function Home() {
     () => filterItems(countryItems, countryQuery, countryTopic),
     [countryItems, countryQuery, countryTopic]
   );
-  const libraryResults = useMemo(() => filterItems(research, query, topic, decade), [query, topic, decade]);
+  const libraryResults = useMemo(
+    () => (showSaved ? research.filter((r) => savedIds.includes(r.id)) : filterItems(research, query, topic, decade)),
+    [query, topic, decade, showSaved, savedIds, research]
+  );
+  const topInstitutions = useMemo(() => {
+    const counts = {};
+    for (const r of research) counts[r.institution] = (counts[r.institution] || 0) + 1;
+    return Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  }, [research]);
   const featured = useMemo(
     () => [...research].sort((a, b) => a.year - b.year).slice(0, 2).concat([...research].sort((a, b) => b.year - a.year).slice(0, 2)),
-    []
+    [research]
   );
 
   function scrollTop() {
@@ -221,8 +353,14 @@ export default function Home() {
             <button type="button" onClick={backToOverview} className={view === "overview" ? "rounded-full bg-brand-50 px-3.5 py-1.5 text-brand-800" : "rounded-full px-3.5 py-1.5 text-gray-600 hover:text-brand-800"}>
               Overview
             </button>
-            <a href="#map" onClick={() => setView("overview")} className="hidden rounded-full px-3.5 py-1.5 text-gray-600 hover:text-brand-800 sm:block">Map</a>
-            <a href="#library" onClick={() => setView("overview")} className="rounded-full px-3.5 py-1.5 text-gray-600 hover:text-brand-800">Library</a>
+            <a href="#map" onClick={() => setView("overview")} className="hidden rounded-full px-3.5 py-1.5 text-gray-600 hover:text-brand-800 sm:block">{t.map}</a>
+            <a href="#library" onClick={() => setView("overview")} className="rounded-full px-3.5 py-1.5 text-gray-600 hover:text-brand-800">{t.library}</a>
+            <button type="button" onClick={() => { setShowSaved(!showSaved); jumpToLibrary(); }} className="rounded-full bg-amber-100 px-3.5 py-1.5 font-bold text-amber-800 hover:bg-amber-200">
+              ★ {t.saved} ({savedIds.length})
+            </button>
+            <select value={lang} onChange={(e) => setLang(e.target.value)} aria-label="Language" className="rounded-full bg-brand-50 px-2.5 py-1.5 font-bold text-brand-800 outline-none">
+              {Object.keys(LANGS).map((l) => <option key={l} value={l}>{l}</option>)}
+            </select>
           </nav>
         </div>
       </header>
@@ -241,6 +379,15 @@ export default function Home() {
                 <motion.h1 {...fadeUp} className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
                   Research from {displayName(country)}
                 </motion.h1>
+                <button
+                  type="button"
+                  onClick={() => toggleFollow(country)}
+                  className={follows.includes(country)
+                    ? "mt-5 rounded-full bg-amber-400 px-5 py-2.5 text-sm font-bold text-brand-950"
+                    : "mt-5 rounded-full bg-white/15 px-5 py-2.5 text-sm font-bold text-white backdrop-blur transition hover:bg-white/25"}
+                >
+                  {follows.includes(country) ? `★ Following ${displayName(country)}` : `☆ Follow ${displayName(country)} for new research`}
+                </button>
                 <p className="mt-3 max-w-xl text-base text-brand-50 sm:text-lg">
                   {countryItems.length > 0
                     ? `${countryItems.length} free ${countryItems.length === 1 ? "publication" : "publications"} from ${Math.min(...countryItems.map((i) => i.year))} to ${Math.max(...countryItems.map((i) => i.year))}. Search, or pick a topic.`
@@ -264,8 +411,8 @@ export default function Home() {
               </p>
               {countryResults.length > 0 ? (
                 <div className="grid gap-4 pb-16 sm:grid-cols-2">
-                  {countryResults.map((item, i) => (
-                    <ResearchCard key={item.id} item={item} index={i} />
+                  {countryResults.slice(0, 60).map((item, i) => (
+                    <ResearchCard key={item.id} item={item} index={i} saved={savedIds.includes(item.id)} onToggleSave={toggleSave} onSearch={searchLibrary} />
                   ))}
                 </div>
               ) : (
@@ -296,8 +443,8 @@ export default function Home() {
                     {minYear} to {maxYear} · {research.length} publications · {countriesWithResearch.length} countries
                   </span>
                   <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight text-gray-900 sm:text-6xl">
-                    Africa is researching.
-                    <span className="text-shine block">Afrisabi makes it findable.</span>
+                    {t.hero}
+                    <span className="text-shine block">{t.heroAccent}</span>
                   </h1>
                   <p className="mt-5 max-w-lg text-base leading-relaxed text-gray-600 sm:text-lg">
                     Every published paper by African minds, for African people, from {minYear} to today,
@@ -582,7 +729,7 @@ export default function Home() {
               </motion.h3>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {featured.map((item, i) => (
-                  <ResearchCard key={item.id} item={item} index={i} />
+                  <ResearchCard key={item.id} item={item} index={i} saved={savedIds.includes(item.id)} onToggleSave={toggleSave} onSearch={searchLibrary} />
                 ))}
               </div>
             </section>
@@ -630,8 +777,8 @@ export default function Home() {
                 </p>
                 {libraryResults.length > 0 ? (
                   <div className="grid gap-4 sm:grid-cols-2">
-                    {libraryResults.map((item, i) => (
-                      <ResearchCard key={item.id} item={item} index={i} />
+                    {libraryResults.slice(0, 60).map((item, i) => (
+                      <ResearchCard key={item.id} item={item} index={i} saved={savedIds.includes(item.id)} onToggleSave={toggleSave} onSearch={searchLibrary} />
                     ))}
                   </div>
                 ) : (
@@ -653,6 +800,117 @@ export default function Home() {
                     </button>
                   </div>
                 )}
+              </div>
+            </section>
+
+            {/* SUBMIT + INSTITUTIONS + API */}
+            <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+              <div className="grid gap-6 lg:grid-cols-2">
+                <motion.div {...fadeUp} className="rounded-[2rem] bg-white p-7 shadow-md ring-1 ring-brand-100">
+                  <p className="text-sm font-bold uppercase tracking-widest text-brand-600">For researchers</p>
+                  <h2 className="mt-2 text-2xl font-extrabold text-gray-900">List your research on Afrisabi</h2>
+                  <p className="mt-2 text-gray-600">
+                    Published free research by an African, for African people? Add it to the library
+                    and be discovered country by country.
+                  </p>
+                  {submitted ? (
+                    <div className="mt-6 rounded-2xl bg-brand-50 p-5 text-brand-900">
+                      <p className="font-bold">Thank you. Your submission is ready to send.</p>
+                      <p className="mt-1 text-sm">
+                        We opened a pre-filled GitHub issue with your details. Submit it there and it
+                        enters the catalogue review queue.
+                      </p>
+                      <button type="button" onClick={() => setSubmitted(false)} className="mt-4 rounded-full bg-brand-600 px-5 py-2 text-sm font-bold text-white">
+                        Submit another
+                      </button>
+                    </div>
+                  ) : (
+                    <form
+                      className="mt-6 grid gap-3"
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        const body = encodeURIComponent(
+                          `Title: ${submitForm.title}\nAuthors: ${submitForm.authors}\nInstitution: ${submitForm.institution}\nCountry: ${submitForm.country}\nYear: ${submitForm.year}\nTopic: ${submitForm.topic}\nFree full text URL: ${submitForm.url}`
+                        );
+                        window.open(
+                          `https://github.com/Moxane123/afrisabi/issues/new?title=${encodeURIComponent("Research submission: " + submitForm.title)}&body=${body}`,
+                          "_blank"
+                        );
+                        setSubmitted(true);
+                      }}
+                    >
+                      {[
+                        ["title", "Paper title", true],
+                        ["authors", "Authors (comma separated)", true],
+                        ["institution", "Institution", true],
+                        ["country", "Country", true],
+                        ["year", "Year (1987 to today)", true],
+                        ["url", "Free full text URL", true],
+                      ].map(([field, label, required]) => (
+                        <input
+                          key={field}
+                          required={required}
+                          value={submitForm[field]}
+                          onChange={(e) => setSubmitForm({ ...submitForm, [field]: e.target.value })}
+                          placeholder={label}
+                          aria-label={label}
+                          className="w-full rounded-2xl border border-brand-200 px-4 py-3 outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100"
+                        />
+                      ))}
+                      <select
+                        value={submitForm.topic}
+                        onChange={(e) => setSubmitForm({ ...submitForm, topic: e.target.value })}
+                        aria-label="Topic"
+                        className="w-full rounded-2xl border border-brand-200 px-4 py-3 outline-none focus:border-brand-500"
+                      >
+                        {TOPICS.slice(1).map((t2) => <option key={t2} value={t2}>{t2}</option>)}
+                      </select>
+                      <button type="submit" className="rounded-full bg-brand-600 px-6 py-3.5 font-bold text-white shadow-lg shadow-brand-600/25 transition hover:bg-brand-700">
+                        Submit research
+                      </button>
+                    </form>
+                  )}
+                </motion.div>
+
+                <div className="grid gap-6">
+                  <motion.div {...fadeUp} className="rounded-[2rem] bg-brand-900 p-7 text-white shadow-md">
+                    <p className="text-sm font-bold uppercase tracking-widest text-amber-400">Institutions</p>
+                    <h2 className="mt-2 text-2xl font-extrabold">Where Africa's research lives</h2>
+                    <p className="mt-2 text-brand-100">
+                      The most represented institutions and journals in the catalogue.
+                      Tap one to read everything from it.
+                    </p>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {topInstitutions.map(([name, count]) => (
+                        <button
+                          key={name}
+                          type="button"
+                          onClick={() => searchLibrary(name)}
+                          className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur transition hover:bg-amber-400 hover:text-brand-950"
+                        >
+                          {name} <span className="opacity-70">· {count}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </motion.div>
+
+                  <motion.div {...fadeUp} className="rounded-[2rem] bg-white p-7 shadow-md ring-1 ring-brand-100">
+                    <p className="text-sm font-bold uppercase tracking-widest text-brand-600">Open API + offline</p>
+                    <h2 className="mt-2 text-2xl font-extrabold text-gray-900">Build on Afrisabi</h2>
+                    <p className="mt-2 leading-relaxed text-gray-600">
+                      The catalogue is open. Query it from any product, and install Afrisabi
+                      as an app: it keeps working offline on low-connectivity networks.
+                    </p>
+                    <code className="mt-4 block overflow-x-auto rounded-2xl bg-brand-950 px-4 py-3 text-sm text-brand-100">
+                      GET /api/research?country=Nigeria&amp;topic=Health
+                    </code>
+                    <p className="mt-3 text-sm text-gray-500">
+                      Filters: country, topic, decade, q. Reading stays free forever;
+                      sustainability comes from partnerships and institutional analytics,
+                      never from paywalling a student.
+                    </p>
+                  </motion.div>
+                </div>
               </div>
             </section>
           </>
