@@ -153,9 +153,10 @@ Each research entry in `data/research.json` looks like this:
 
 `type` is one of `Journal`, `Thesis` or `Preprint`. `topic` is one of
 `Health`, `Agriculture`, `Education`, `Climate`, `Economy` or `Technology`.
-`url` points to the free full text. The current catalogue ships with sample
-entries across 22 countries to demonstrate the experience; replacing them with
-verified open-access records is the first step on the roadmap below.
+`url` points to the publication. The catalogue holds real publications from
+1987 to today across 19 African countries, gathered from Europe PMC and
+Crossref metadata, and grows with time: every published paper by an African
+person, for African people, belongs in Afrisabi.
 
 ## Tech stack and skills used
 
@@ -167,6 +168,8 @@ verified open-access records is the first step on the roadmap below.
   GeoJSON with the Douglas–Peucker algorithm and projected into a single
   lightweight, tappable, accessible map component
 - **JSON** as the data layer, keeping the product backend-free
+- **Framer Motion** for scroll reveals and page motion, plus a pointer-driven
+  3D tilt on the map and pulsing highlighted countries
 - **Git and GitHub** for version control and open collaboration
 - **Vercel** for production deployment and global CDN hosting
 - Product skills: problem framing, information architecture (map-first
@@ -203,8 +206,9 @@ African research are very welcome.
 Afrisabi today is the front door. The roadmap turns it into the library
 Africa deserves:
 
-1. **Real catalogue at scale.** Replace sample entries with verified
-   open-access records, starting with African Journals Online (AJOL),
+1. **Catalogue at scale.** Grow from the first hundred-plus real records
+   (1987 to today) to thousands of verified open-access records, starting
+   with African Journals Online (AJOL),
    university institutional repositories and open-access archives, growing
    from dozens of entries to thousands, across all 54 African countries.
 2. **Automated ingestion.** Pipelines that harvest metadata from open-access
