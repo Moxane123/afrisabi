@@ -49,7 +49,8 @@ export default function AfricaMap({ counts, selected, onSelect }) {
               fill={fill}
               stroke="#ffffff"
               strokeWidth={isSelected ? 2 : 1.1}
-              className="cursor-pointer outline-none transition-colors duration-150 hover:fill-brand-400 focus:fill-brand-400"
+              className={`map-country hover:fill-brand-400 focus:fill-brand-400 ${count > 0 && !isSelected ? "country-live" : ""}`}
+              style={{ animationDelay: `${(c.labelX % 17) / 6}s` }}
               tabIndex={0}
               role="button"
               aria-label={`${displayName(c.name)}${count ? `, ${count} research ${count === 1 ? "item" : "items"}` : ", no research yet"}`}
