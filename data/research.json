@@ -1,302 +1,1757 @@
 [
   {
-    "authors": [
-      "Amina Bello",
-      "Chinedu Okafor"
-    ],
-    "country": "Nigeria",
     "id": 1,
-    "institution": "University of Ibadan",
-    "title": "Community Health Workers and Malaria Prevention in Rural Nigeria",
-    "topic": "Health",
-    "type": "Journal",
-    "url": "https://www.ajol.info",
-    "year": 2024
-  },
-  {
+    "title": "Botswana: a Regional Approach To Library Education",
     "authors": [
-      "Wanjiru Mwangi",
-      "Peter Otieno",
-      "Grace Achieng"
+      "J.R. Neill"
     ],
-    "country": "Kenya",
-    "id": 2,
-    "institution": "University of Nairobi",
-    "title": "Drought-Tolerant Maize Varieties for Smallholder Farmers in Kenya",
-    "topic": "Agriculture",
+    "institution": "Information Development",
+    "country": "Botswana",
+    "year": 1987,
     "type": "Journal",
-    "url": "https://www.ajol.info",
-    "year": 2023
-  },
-  {
-    "authors": [
-      "Kwame Mensah"
-    ],
-    "country": "Ghana",
-    "id": 3,
-    "institution": "University of Ghana",
-    "title": "Mobile Learning and Literacy Outcomes in Ghanaian Primary Schools",
     "topic": "Education",
-    "type": "Thesis",
-    "url": "https://ugspace.ug.edu.gh",
-    "year": 2024
+    "url": "https://doi.org/10.1177/026666698700300107"
   },
   {
+    "id": 2,
+    "title": "Pharmaceutical Education in Nigeria",
     "authors": [
-      "Fatou Diallo",
-      "Moussa Ndiaye"
+      "F. Rachel Oyegbile"
     ],
-    "country": "Senegal",
-    "id": 4,
-    "institution": "Cheikh Anta Diop University",
-    "title": "Climate Adaptation Strategies for Coastal Communities in Senegal",
-    "topic": "Climate",
-    "type": "Preprint",
-    "url": "https://www.ajol.info",
-    "year": 2022
-  },
-  {
-    "authors": [
-      "Sarah Namono",
-      "David Kato"
-    ],
-    "country": "Uganda",
-    "id": 5,
-    "institution": "Makerere University",
-    "title": "Mobile Money and Financial Inclusion Among Market Traders in Uganda",
-    "topic": "Economy",
+    "institution": "American Journal of Pharmaceutical Education",
+    "country": "Nigeria",
+    "year": 1988,
     "type": "Journal",
-    "url": "https://www.ajol.info",
-    "year": 2024
+    "topic": "Education",
+    "url": "https://doi.org/10.1016/s0002-9459(24)03005-5"
   },
   {
+    "id": 3,
+    "title": "Zimbabwe: Sozialistisches Land ohne Sozialismus",
     "authors": [
-      "Juma Mwalimu",
-      "Neema Shirima"
+      "Gerald Braun"
     ],
-    "country": "Tanzania",
-    "id": 6,
-    "institution": "University of Dar es Salaam",
-    "title": "Low-Cost Solar Microgrids for Off-Grid Villages in Tanzania",
-    "topic": "Technology",
-    "type": "Thesis",
-    "url": "https://www.ajol.info",
-    "year": 2023
-  },
-  {
-    "authors": [
-      "Hirut Tesfaye",
-      "Samuel Bekele",
-      "Meron Alemu"
-    ],
-    "country": "Ethiopia",
-    "id": 7,
-    "institution": "Addis Ababa University",
-    "title": "Maternal Nutrition and Child Stunting in Ethiopia: A Longitudinal Study",
-    "topic": "Health",
+    "institution": "Verfassung in Recht und Übersee",
+    "country": "Zimbabwe",
+    "year": 1988,
     "type": "Journal",
-    "url": "https://www.ajol.info",
-    "year": 2023
-  },
-  {
-    "authors": [
-      "Larissa Ngo Bell"
-    ],
-    "country": "Cameroon",
-    "id": 8,
-    "institution": "University of Yaounde I",
-    "title": "Cassava Value Chains and Food Security in Cameroon",
     "topic": "Agriculture",
-    "type": "Thesis",
-    "url": "https://www.ajol.info",
-    "year": 2022
+    "url": "https://doi.org/10.5771/0506-7286-1988-1-40"
   },
   {
+    "id": 4,
+    "title": "Legal Education in Kenya",
     "authors": [
-      "Eric Habimana",
-      "Claudine Uwase"
+      "J. B. Ojwang",
+      "D. R. Salter"
     ],
-    "country": "Rwanda",
-    "id": 9,
-    "institution": "University of Rwanda",
-    "title": "AI-Assisted Crop Disease Detection Using Smartphone Images in Rwanda",
-    "topic": "Technology",
-    "type": "Preprint",
-    "url": "https://www.ajol.info",
-    "year": 2025
-  },
-  {
-    "authors": [
-      "Thandiwe Nkosi",
-      "Sipho Dlamini"
-    ],
-    "country": "South Africa",
-    "id": 10,
-    "institution": "University of Cape Town",
-    "title": "Informal Savings Groups and Household Resilience in South Africa",
-    "topic": "Economy",
+    "institution": "Journal of African Law",
+    "country": "Kenya",
+    "year": 1989,
     "type": "Journal",
-    "url": "https://open.uct.ac.za",
-    "year": 2024
+    "topic": "Education",
+    "url": "https://doi.org/10.1017/s0021855300008007"
+  },
+  {
+    "id": 5,
+    "title": "Agriculture of Madagascar:",
+    "authors": [
+      "Yoshikazu Takaya",
+      "Narifumi Maeda",
+      "Hisao Furukawa",
+      "Koji Tanaka"
+    ],
+    "institution": "Japanese Journal of Southeast Asian Studies",
+    "country": "Madagascar",
+    "year": 1989,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.20495/tak.26.4_430"
+  },
+  {
+    "id": 6,
+    "title": "Mali: Land im Sahel",
+    "authors": [
+      "Renée Boser-Sarivaxévanis",
+      "Bernhard Gardi",
+      "Renee Boser-Sarivaxevanis"
+    ],
+    "institution": "African Arts",
+    "country": "Mali",
+    "year": 1989,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.2307/3336679"
+  },
+  {
+    "id": 7,
+    "title": "A profile of sickle cell disease in Nigeria",
+    "authors": [
+      "Akinyanju OO"
+    ],
+    "institution": "College of Medicine, University of Lagos, Nigeria",
+    "country": "Nigeria",
+    "year": 1989,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1111/j.1749-6632.1989.tb24159.x"
+  },
+  {
+    "id": 8,
+    "title": "The incidence and outcome of neurological abnormalities in childhood cerebral malaria: a long-term follow-up of 62 survivors",
+    "authors": [
+      "Bondi FS"
+    ],
+    "institution": "University College Hospital, Ibadan, Nigeria",
+    "country": "Nigeria",
+    "year": 1992,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1016/0035-9203(92)90420-h"
+  },
+  {
+    "id": 9,
+    "title": "Religious Education in Botswana",
+    "authors": [
+      "John A Sealey"
+    ],
+    "institution": "British Journal of Religious Education",
+    "country": "Botswana",
+    "year": 1993,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.1080/0141620930160105"
+  },
+  {
+    "id": 10,
+    "title": "The resurgence of lymphatic filariasis in the Nile delta",
+    "authors": [
+      "Harb M",
+      "Faris R",
+      "Gad AM",
+      "Hafez ON"
+    ],
+    "institution": "Division of Malaria and Filariasis Control, Ministry of Health, Cairo, Egypt",
+    "country": "Egypt",
+    "year": 1993,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://europepmc.org/article/MED/8440037"
   },
   {
     "id": 11,
-    "title": "Water Scarcity and Irrigation Efficiency in the Nile Delta",
+    "title": "Computers in Engineering Education in Ghana",
     "authors": [
-      "Yasmin El-Sayed",
-      "Omar Farouk"
+      "E. A. JACKSON"
     ],
-    "institution": "Cairo University",
-    "country": "Egypt",
-    "year": 2024,
+    "institution": "European Journal of Engineering Education",
+    "country": "Ghana",
+    "year": 1993,
     "type": "Journal",
-    "topic": "Climate",
-    "url": "https://www.ajol.info"
+    "topic": "Education",
+    "url": "https://doi.org/10.1080/03043799308923261"
   },
   {
     "id": 12,
-    "title": "Renewable Energy Adoption in Moroccan Households",
+    "title": "South Africa tightens spending for universities",
     "authors": [
-      "Salma Benali"
+      "Michael Cherry"
     ],
-    "institution": "Mohammed V University",
-    "country": "Morocco",
-    "year": 2023,
-    "type": "Thesis",
-    "topic": "Technology",
-    "url": "https://www.ajol.info"
+    "institution": "Nature",
+    "country": "South Africa",
+    "year": 1993,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.1038/362487b0"
   },
   {
     "id": 13,
-    "title": "Desertification and Pastoral Livelihoods in Northern Mali",
+    "title": "Characterization of isolates of Schistosoma mansoni from Egyptian villagers that tolerate high doses of praziquantel",
     "authors": [
-      "Ibrahim Touré",
-      "Aïcha Maïga"
+      "Ismail M",
+      "Metwally A",
+      "Farghaly A",
+      "Bruce J"
     ],
-    "institution": "University of Bamako",
-    "country": "Mali",
-    "year": 2022,
+    "institution": "Zagazig University School of Medicine, Egypt",
+    "country": "Egypt",
+    "year": 1996,
     "type": "Journal",
-    "topic": "Climate",
-    "url": "https://www.ajol.info"
+    "topic": "Health",
+    "url": "https://doi.org/10.4269/ajtmh.1996.55.214"
   },
   {
     "id": 14,
-    "title": "Artisanal Mining and Community Health in the DR Congo",
+    "title": "Evidence of Climate Change in the Senegal River Basin",
     "authors": [
-      "Jean Mukendi"
+      "Henry David Venema",
+      "Eric J. Schiller",
+      "Kaz Adamowski"
     ],
-    "institution": "University of Kinshasa",
-    "country": "Democratic Republic of the Congo",
-    "year": 2024,
-    "type": "Preprint",
-    "topic": "Health",
-    "url": "https://www.ajol.info"
+    "institution": "International Journal of Water Resources Development",
+    "country": "Senegal",
+    "year": 1996,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1080/07900629650132"
   },
   {
     "id": 15,
-    "title": "Urban Housing and Informal Settlements in Luanda",
+    "title": "Science Education in Kenya",
     "authors": [
-      "Marta dos Santos"
+      "Ochong’ Okelo"
     ],
-    "institution": "Agostinho Neto University",
-    "country": "Angola",
-    "year": 2023,
-    "type": "Thesis",
-    "topic": "Economy",
-    "url": "https://www.ajol.info"
+    "institution": "Frontiers: The Interdisciplinary Journal of Study Abroad",
+    "country": "Kenya",
+    "year": 1997,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.36366/frontiers.v3i1.46"
   },
   {
     "id": 16,
-    "title": "Girls' Secondary Education and Early Marriage in Zambia",
+    "title": "Food variety—a good indicator of nutritional adequacy of the diet? A case study from an urban area in Mali, West Africa",
     "authors": [
-      "Chileshe Mwila",
-      "Mutinta Banda"
+      "A Hatløy",
+      "LE Torheim",
+      "A Oshaug"
     ],
-    "institution": "University of Zambia",
-    "country": "Zambia",
-    "year": 2024,
+    "institution": "European Journal of Clinical Nutrition",
+    "country": "Mali",
+    "year": 1998,
     "type": "Journal",
-    "topic": "Education",
-    "url": "https://www.ajol.info"
+    "topic": "Climate",
+    "url": "https://doi.org/10.1038/sj.ejcn.1600662"
   },
   {
     "id": 17,
-    "title": "Cyclone Recovery and Coastal Farming in Mozambique",
+    "title": "EVALUATION OF AFRICA-RELATED INTERNET RESOURCES",
     "authors": [
-      "Lúcia Tembe"
+      "K. POLMAN"
     ],
-    "institution": "Eduardo Mondlane University",
-    "country": "Mozambique",
-    "year": 2023,
+    "institution": "African Affairs",
+    "country": "Nigeria",
+    "year": 1998,
     "type": "Journal",
-    "topic": "Agriculture",
-    "url": "https://www.ajol.info"
+    "topic": "Technology",
+    "url": "https://doi.org/10.1093/oxfordjournals.afraf.a007951"
   },
   {
     "id": 18,
-    "title": "Vanilla Agroforestry and Farmer Incomes in Madagascar",
+    "title": "Resistance to praziquantel: direct evidence from Schistosoma mansoni isolated from Egyptian villagers",
     "authors": [
-      "Voary Rakoto"
+      "Ismail M",
+      "Botros S",
+      "Metwally A",
+      "William S"
     ],
-    "institution": "University of Antananarivo",
-    "country": "Madagascar",
-    "year": 2022,
-    "type": "Thesis",
-    "topic": "Agriculture",
-    "url": "https://www.ajol.info"
+    "institution": "Faculty of Medicine, Department of Parasitology, University of Zagazig, Egypt",
+    "country": "Egypt",
+    "year": 1999,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.4269/ajtmh.1999.60.932"
   },
   {
     "id": 19,
-    "title": "Digital Payments for Small Businesses in Algeria",
+    "title": "Relationship between schistosomiasis and bladder cancer",
     "authors": [
-      "Karim Haddad"
+      "Mostafa MH",
+      "Sheweita SA",
+      "O'Connor PJ"
     ],
-    "institution": "University of Algiers",
-    "country": "Algeria",
-    "year": 2025,
-    "type": "Preprint",
-    "topic": "Economy",
-    "url": "https://www.ajol.info"
+    "institution": "Institute for Graduate Studies and Research, University of Alexandria, Chatby 21526, Alexandria, Egypt",
+    "country": "Egypt",
+    "year": 1999,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1128/cmr.12.1.97"
   },
   {
     "id": 20,
-    "title": "Teacher Training and Classroom Technology in Botswana",
+    "title": "Rhizobium-legume symbiosis and nitrogen fixation under severe conditions and in an arid climate",
     "authors": [
-      "Kagiso Molefe"
+      "Zahran HH"
     ],
-    "institution": "University of Botswana",
-    "country": "Botswana",
-    "year": 2024,
+    "institution": "Faculty of Science, Beni-Suef, 62511 Egypt",
+    "country": "Egypt",
+    "year": 1999,
     "type": "Journal",
-    "topic": "Education",
-    "url": "https://www.ajol.info"
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1128/mmbr.63.4.968-989.1999"
   },
   {
     "id": 21,
-    "title": "Fisheries and Food Security on Lake Malawi",
+    "title": "Immunohematological reference ranges for adult Ethiopians",
     "authors": [
-      "Chikondi Phiri",
-      "Blessings Gondwe"
+      "Tsegaye A",
+      "Messele T",
+      "Tilahun T",
+      "Hailu E"
     ],
-    "institution": "University of Malawi",
-    "country": "Malawi",
-    "year": 2023,
+    "institution": "Ethiopian-Netherlands AIDS Research Project, Ethiopian Health and Nutrition Research Institute, Addis Ababa, Ethiopia",
+    "country": "Ethiopia",
+    "year": 1999,
     "type": "Journal",
-    "topic": "Agriculture",
-    "url": "https://www.ajol.info"
+    "topic": "Health",
+    "url": "https://doi.org/10.1128/cdli.6.3.410-414.1999"
   },
   {
     "id": 22,
-    "title": "Telemedicine Access in Rural Zimbabwe",
+    "title": "High recombination rate in natural populations of Plasmodium falciparum",
     "authors": [
-      "Rudo Chikafu"
+      "Conway DJ",
+      "Roper C",
+      "Oduola AM",
+      "Arnot DE"
     ],
-    "institution": "University of Zimbabwe",
+    "institution": "London School of Hygiene and Tropical Medicine, London, WC1E 7HT, United Kingdom",
+    "country": "Nigeria",
+    "year": 1999,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1073/pnas.96.8.4506"
+  },
+  {
+    "id": 23,
+    "title": "Apelin, the natural ligand of the orphan seven-transmembrane receptor APJ, inhibits human immunodeficiency virus type 1 entry",
+    "authors": [
+      "Cayabyab M",
+      "Hinuma S",
+      "Farzan M",
+      "Choe H"
+    ],
+    "institution": "Dana-Farber Cancer Institute, Harvard Medical School, Boston, Massachusetts 02115, USA",
+    "country": "Ethiopia",
+    "year": 2000,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1128/jvi.74.24.11972-11976.2000"
+  },
+  {
+    "id": 24,
+    "title": "Nonradioactive techniques for measurement of in vitro T-cell proliferation: alternatives to the [(3)H]thymidine incorporation assay",
+    "authors": [
+      "Messele T",
+      "Roos MT",
+      "Hamann D",
+      "Koot M"
+    ],
+    "institution": "Ethiopian-Netherlands AIDS Research Project at the Ethiopian Health and Nutrition Research Institute, Addis Ababa, Ethiopia",
+    "country": "Ethiopia",
+    "year": 2000,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1128/cdli.7.4.687-692.2000"
+  },
+  {
+    "id": 25,
+    "title": "RDP: detection of recombination amongst aligned sequences",
+    "authors": [
+      "Martin D",
+      "Rybicki E"
+    ],
+    "institution": "Microbiology Department, University of Cape Town, Private Bag, Cape Town, South Africa",
+    "country": "South Africa",
+    "year": 2000,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1093/bioinformatics/16.6.562"
+  },
+  {
+    "id": 26,
+    "title": "Internet aids infectious disease efforts in Africa",
+    "authors": [
+      "Marilynn Larkin"
+    ],
+    "institution": "The Lancet Infectious Diseases",
+    "country": "Nigeria",
+    "year": 2001,
+    "type": "Journal",
+    "topic": "Technology",
+    "url": "https://doi.org/10.1016/s1473-3099(01)00014-7"
+  },
+  {
+    "id": 27,
+    "title": "Education in Zambia: Catholic Perspectives",
+    "authors": [
+      "Anthony Simpson",
+      "Brendan Carmody"
+    ],
+    "institution": "Journal of Religion in Africa",
+    "country": "Zambia",
+    "year": 2001,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.2307/1581615"
+  },
+  {
+    "id": 28,
+    "title": "Further evidence for association of hepatitis C infection with parenteral schistosomiasis treatment in Egypt",
+    "authors": [
+      "Rao MR",
+      "Naficy AB",
+      "Darwish MA",
+      "Darwish NM"
+    ],
+    "institution": "Epidemiology Branch, National Institute of Child Health and Human Development, Bethesda, Maryland, USA",
+    "country": "Egypt",
+    "year": 2002,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1186/1471-2334-2-29"
+  },
+  {
+    "id": 29,
+    "title": "Microfinance Programs in Uganda: An Analysis of Household Participation and Investment Behavior",
+    "authors": [
+      "Barnabas A Kiiza",
+      "Glenn D Pederson"
+    ],
+    "institution": "Eastern Africa Journal of Rural Development",
+    "country": "Uganda",
+    "year": 2003,
+    "type": "Journal",
+    "topic": "Economy",
+    "url": "https://doi.org/10.4314/eajrd.v19i1.28353"
+  },
+  {
+    "id": 30,
+    "title": "Land reform in Zimbabwe",
+    "authors": [
+      "Neil H Thomas"
+    ],
+    "institution": "Third World Quarterly",
     "country": "Zimbabwe",
+    "year": 2003,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1080/0143659032000105821"
+  },
+  {
+    "id": 31,
+    "title": "The global distribution of clinical episodes of Plasmodium falciparum malaria",
+    "authors": [
+      "Snow RW",
+      "Guerra CA",
+      "Noor AM",
+      "Myint HY"
+    ],
+    "institution": "Public Health Group, KEMRI/Wellcome Trust Research Laboratories PO Box 43640, 00100 Nairobi, Kenya",
+    "country": "Kenya",
+    "year": 2005,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1038/nature03342"
+  },
+  {
+    "id": 32,
+    "title": "Recent trends in vegetation dynamics in the African Sahel and their relationship to climate",
+    "authors": [
+      "Stefanie M. Herrmann",
+      "Assaf Anyamba",
+      "Compton J. Tucker"
+    ],
+    "institution": "Global Environmental Change",
+    "country": "Mali",
+    "year": 2005,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1016/j.gloenvcha.2005.08.004"
+  },
+  {
+    "id": 33,
+    "title": "A recent greening of the Sahel—trends, patterns and potential causes",
+    "authors": [
+      "L. Olsson",
+      "L. Eklundh",
+      "J. Ardö"
+    ],
+    "institution": "Journal of Arid Environments",
+    "country": "Mali",
+    "year": 2005,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1016/j.jaridenv.2005.03.008"
+  },
+  {
+    "id": 34,
+    "title": "Phytochemical constituents of some Nigerian medicinal plants",
+    "authors": [
+      "H.O. Edeoga",
+      "D. E. Okwu",
+      "B.O. Mbaebie"
+    ],
+    "institution": "African Journal of Biotechnology",
+    "country": "Nigeria",
+    "year": 2005,
+    "type": "Journal",
+    "topic": "Economy",
+    "url": "https://doi.org/10.5897/ajb2005.000-3127"
+  },
+  {
+    "id": 35,
+    "title": "Randomized, controlled intervention trial of male circumcision for reduction of HIV infection risk: the ANRS 1265 Trial",
+    "authors": [
+      "Auvert B",
+      "Taljaard D",
+      "Lagarde E",
+      "Sobngwi-Tambekou J"
+    ],
+    "institution": "Hôpital Ambroise-Paré, Assitance Publique-Hôpitaux de Paris, Boulogne, France",
+    "country": "South Africa",
+    "year": 2005,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1371/journal.pmed.0020298"
+  },
+  {
+    "id": 36,
+    "title": "A modified bootscan algorithm for automated identification of recombinant sequences and recombination breakpoints",
+    "authors": [
+      "Martin DP",
+      "Posada D",
+      "Crandall KA",
+      "Williamson C"
+    ],
+    "institution": "Institute of Infectious Diseases and Molecular Medicine, University of Cape Town, Observatory 7925, South Africa",
+    "country": "South Africa",
+    "year": 2005,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1089/aid.2005.21.98"
+  },
+  {
+    "id": 37,
+    "title": "Malaria Education in Ghana",
+    "authors": [
+      "J. Flynn"
+    ],
+    "institution": "Journal of Investigative Medicine",
+    "country": "Ghana",
+    "year": 2006,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.1177/108155890605401s195"
+  },
+  {
+    "id": 38,
+    "title": "the impact of digital technology revolution on surveying curriculum review in Nigeria",
+    "authors": [
+      "F A Fajemirokun",
+      "T O Idowu"
+    ],
+    "institution": "Global Journal of Environmental Sciences",
+    "country": "Nigeria",
+    "year": 2007,
+    "type": "Journal",
+    "topic": "Technology",
+    "url": "https://doi.org/10.4314/gjes.v6i1.2490"
+  },
+  {
+    "id": 39,
+    "title": "Rural‐based universities in South Africa",
+    "authors": [
+      "Mokubung Nkomo",
+      "Chika Sehoole"
+    ],
+    "institution": "International Journal of Sustainability in Higher Education",
+    "country": "South Africa",
+    "year": 2007,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.1108/14676370710726689"
+  },
+  {
+    "id": 40,
+    "title": "Effective livelihood adaptation to climate change disturbance: Scale dimensions of practice in Mozambique",
+    "authors": [
+      "Henny Osbahr",
+      "Chasca Twyman",
+      "W. Neil Adger",
+      "David S.G. Thomas"
+    ],
+    "institution": "Geoforum",
+    "country": "Mozambique",
+    "year": 2008,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1016/j.geoforum.2008.07.010"
+  },
+  {
+    "id": 41,
+    "title": "Clinical Legal Education in Nigeria",
+    "authors": [
+      "Olugbenga Oke-Samuel"
+    ],
+    "institution": "Griffith Law Review",
+    "country": "Nigeria",
+    "year": 2008,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.1080/10383441.2008.10854605"
+  },
+  {
+    "id": 42,
+    "title": "The Nigerian informal economy",
+    "authors": [
+      "Sola Fajana"
+    ],
+    "institution": "Employee Relations",
+    "country": "Nigeria",
+    "year": 2008,
+    "type": "Journal",
+    "topic": "Economy",
+    "url": "https://doi.org/10.1108/01425450810879358"
+  },
+  {
+    "id": 43,
+    "title": "Community-directed delivery of doxycycline for the treatment of onchocerciasis in areas of co-endemicity with loiasis in Cameroon",
+    "authors": [
+      "Wanji S",
+      "Tendongfor N",
+      "Nji T",
+      "Esum M"
+    ],
+    "institution": "University of Buea, P,O, Box 63, Buea Cameroon",
+    "country": "Cameroon",
+    "year": 2009,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1186/1756-3305-2-39"
+  },
+  {
+    "id": 44,
+    "title": "The genetic structure and history of Africans and African Americans",
+    "authors": [
+      "Tishkoff SA",
+      "Reed FA",
+      "Friedlaender FR",
+      "Ehret C"
+    ],
+    "institution": "University of Maryland, College Park, MD 20742, USA",
+    "country": "Kenya",
+    "year": 2009,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1126/science.1172257"
+  },
+  {
+    "id": 45,
+    "title": "The challenge of AIDS-related malignancies in sub-Saharan Africa",
+    "authors": [
+      "Sasco AJ",
+      "Jaquet A",
+      "Boidin E",
+      "Ekouevi DK"
+    ],
+    "institution": "INSERM, U 897, Epidemiology for Cancer Prevention, Bordeaux, France",
+    "country": "Cameroon",
+    "year": 2010,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1371/journal.pone.0008621"
+  },
+  {
+    "id": 46,
+    "title": "Longitudinal studies of Plasmodium falciparum malaria in pregnant women living in a rural Cameroonian village with high perennial transmission",
+    "authors": [
+      "Leke RF",
+      "Bioga JD",
+      "Zhou J",
+      "Fouda GG"
+    ],
+    "institution": "Faculty of Medicine and Biomedical Research, The Biotechnology Center, University of Yaoundé 1, Yaoundé, Cameroon",
+    "country": "Cameroon",
+    "year": 2010,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.4269/ajtmh.2010.10-0249"
+  },
+  {
+    "id": 47,
+    "title": "Livestock production: recent trends, future prospects",
+    "authors": [
+      "Thornton PK"
+    ],
+    "institution": "CGIAR/ESSP Program on Climate Change, Agriculture and Food Security (CCAFS), International Livestock Research Institute (ILRI), PO Box 30709, Nairobi 00100, Kenya",
+    "country": "Kenya",
+    "year": 2010,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1098/rstb.2010.0134"
+  },
+  {
+    "id": 48,
+    "title": "Mortality after fluid bolus in African children with severe infection",
+    "authors": [
+      "Maitland K",
+      "Kiguli S",
+      "Opoka RO",
+      "Engoru C"
+    ],
+    "institution": "Kilifi Clinical Trials Facility, Kenya Medical Research Institute (KEMRI)-Wellcome Trust Research Programme, Kilifi, Kenya",
+    "country": "Kenya",
+    "year": 2011,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1056/nejmoa1101549"
+  },
+  {
+    "id": 49,
+    "title": "Water insecurity in 3 dimensions: an anthropological perspective on water and women's psychosocial distress in Ethiopia",
+    "authors": [
+      "Stevenson EG",
+      "Greene LE",
+      "Maes KC",
+      "Ambelu A"
+    ],
+    "institution": "Hubert Department of Global Health, Rollins School of Public Health, 1518 Clifton Road, Atlanta, GA 30022, USA",
+    "country": "Ethiopia",
+    "year": 2012,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1016/j.socscimed.2012.03.022"
+  },
+  {
+    "id": 50,
+    "title": "The renewable energy plan in Morocco, a Divisia index approach",
+    "authors": [
+      "N. Belakhdar",
+      "M. Kharbach",
+      "M.E. Afilal"
+    ],
+    "institution": "Energy Strategy Reviews",
+    "country": "Morocco",
+    "year": 2014,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1016/j.esr.2014.06.001"
+  },
+  {
+    "id": 51,
+    "title": "Zimbabwe takes back its land",
+    "authors": [
+      "Kirk Helliker"
+    ],
+    "institution": "Journal of Contemporary African Studies",
+    "country": "Zimbabwe",
+    "year": 2014,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1080/02589001.2014.984946"
+  },
+  {
+    "id": 52,
+    "title": "Secondary education and HIV infection in Botswana",
+    "authors": [
+      "Karen Ann Grépin",
+      "Prashant Bharadwaj"
+    ],
+    "institution": "The Lancet Global Health",
+    "country": "Botswana",
+    "year": 2015,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.1016/s2214-109x(15)00050-9"
+  },
+  {
+    "id": 53,
+    "title": "Risks of large-scale use of systemic insecticides to ecosystem functioning and services",
+    "authors": [
+      "Chagnon M",
+      "Kreutzweiser D",
+      "Mitchell EA",
+      "Morrissey CA"
+    ],
+    "institution": "Département des sciences biologiques, Université du Québec à Montréal, Case Postale 8888, Succursale Centre-Ville, Montréal, Québec, H3C 3P8, Canada, chagnon",
+    "country": "Malawi",
+    "year": 2015,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1007/s11356-014-3277-x"
+  },
+  {
+    "id": 54,
+    "title": "Conclusions of the Worldwide Integrated Assessment on the risks of neonicotinoids and fipronil to biodiversity and ecosystem functioning",
+    "authors": [
+      "van der Sluijs JP",
+      "Amaral-Rogers V",
+      "Belzunces LP",
+      "Bijleveld van Lexmond MF"
+    ],
+    "institution": "Copernicus Institute, Utrecht University, Heidelberglaan 2, 3584 CS, Utrecht, The Netherlands, jeroen@jvds",
+    "country": "Malawi",
+    "year": 2015,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1007/s11356-014-3229-5"
+  },
+  {
+    "id": 55,
+    "title": "Can sub-Saharan Africa feed itself?",
+    "authors": [
+      "van Ittersum MK",
+      "van Bussel LG",
+      "Wolf J",
+      "Grassini P"
+    ],
+    "institution": "Plant Production Systems Group, Wageningen University, 6700 AK Wageningen, The Netherlands; martin",
+    "country": "Ethiopia",
+    "year": 2016,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1073/pnas.1610359113"
+  },
+  {
+    "id": 56,
+    "title": "Poor people׳s money: The politics of mobile money in Mexico and Kenya",
+    "authors": [
+      "Sandra L. Suárez"
+    ],
+    "institution": "Telecommunications Policy",
+    "country": "Kenya",
+    "year": 2016,
+    "type": "Journal",
+    "topic": "Economy",
+    "url": "https://doi.org/10.1016/j.telpol.2016.03.001"
+  },
+  {
+    "id": 57,
+    "title": "Understanding variability in crop response to fertilizer and amendments in sub-Saharan Africa",
+    "authors": [
+      "Kihara J",
+      "Nziguheba G",
+      "Zingore S",
+      "Coulibaly A"
+    ],
+    "institution": "International Center for Tropical Agriculture (CIAT), c/o ICIPE Duduville Complex, Off Kasarani Road, PO Box 823-00621, Nairobi, Kenya",
+    "country": "Mali",
+    "year": 2016,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1016/j.agee.2016.05.012"
+  },
+  {
+    "id": 58,
+    "title": "Taxing Times: Taxation, Divided Societies and the Informal Economy in Northern Nigeria",
+    "authors": [
+      "Kate Meagher"
+    ],
+    "institution": "The Journal of Development Studies",
+    "country": "Nigeria",
+    "year": 2016,
+    "type": "Journal",
+    "topic": "Economy",
+    "url": "https://doi.org/10.1080/00220388.2016.1262026"
+  },
+  {
+    "id": 59,
+    "title": "Evaluation of Research Education Networks in Zambia a case study: Zambia Research Education Networks (ZAMREN)",
+    "authors": [
+      "Mwiinga Jervas, Sumb wanyambe Mbuyu"
+    ],
+    "institution": "International Journal of Innovative Research in Science, Engineering and Technology",
+    "country": "Zambia",
+    "year": 2016,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.15680/ijirset.2016.0505170"
+  },
+  {
+    "id": 60,
+    "title": "Informing etiologic research priorities for squamous cell esophageal cancer in Africa: A review of setting-specific exposures to known and putative risk factors",
+    "authors": [
+      "McCormack VA",
+      "Menya D",
+      "Munishi MO",
+      "Dzamalala C"
+    ],
+    "institution": "Section of Environment and Radiation, International Agency for Research on Cancer (IARC), Lyon, France",
+    "country": "Ethiopia",
+    "year": 2017,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1002/ijc.30292"
+  },
+  {
+    "id": 61,
+    "title": "Global, Regional, and National Cancer Incidence, Mortality, Years of Life Lost, Years Lived With Disability, and Disability-Adjusted Life-years for 32 Cancer Groups, 1990 to 2015: A Systematic Analysis for the Global Burden of Disease Study",
+    "authors": [
+      "Global Burden of Disease Cancer Collaboration",
+      "Fitzmaurice C",
+      "Allen C",
+      "Barber RM"
+    ],
+    "institution": "Open-access archive",
+    "country": "Ghana",
+    "year": 2017,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1001/jamaoncol.2016.5688"
+  },
+  {
+    "id": 62,
+    "title": "Importance of Resolving Fungal Nomenclature: the Case of Multiple Pathogenic Species in the <i>Cryptococcus</i> Genus",
+    "authors": [
+      "Hagen F",
+      "Lumbsch HT",
+      "Arsic Arsenijevic V",
+      "Badali H"
+    ],
+    "institution": "Canisius-Wilhelmina Hospital, Nijmegen, The Netherlands",
+    "country": "Malawi",
+    "year": 2017,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1128/msphere.00238-17"
+  },
+  {
+    "id": 63,
+    "title": "Confronting climate change with agroecology in Mozambique",
+    "authors": [
+      "Steve Gliessman"
+    ],
+    "institution": "Agroecology and Sustainable Food Systems",
+    "country": "Mozambique",
+    "year": 2017,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1080/21683565.2016.1266825"
+  },
+  {
+    "id": 64,
+    "title": "Solar energy: Hotspots in Tanzania",
+    "authors": [
+      "Elsa Couderc"
+    ],
+    "institution": "Nature Energy",
+    "country": "Tanzania",
+    "year": 2017,
+    "type": "Journal",
+    "topic": "Technology",
+    "url": "https://doi.org/10.1038/nenergy.2017.121"
+  },
+  {
+    "id": 65,
+    "title": "High-quality health systems in the Sustainable Development Goals era: time for a revolution",
+    "authors": [
+      "Kruk ME",
+      "Gage AD",
+      "Arsenault C",
+      "Jordan K"
+    ],
+    "institution": "Harvard T H Chan School of Public Health, Boston, MA, USA",
+    "country": "Ethiopia",
+    "year": 2018,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1016/s2214-109x(18)30386-3"
+  },
+  {
+    "id": 66,
+    "title": "Global, Regional, and National Cancer Incidence, Mortality, Years of Life Lost, Years Lived With Disability, and Disability-Adjusted Life-Years for 29 Cancer Groups, 1990 to 2016: A Systematic Analysis for the Global Burden of Disease Study",
+    "authors": [
+      "Global Burden of Disease Cancer Collaboration",
+      "Fitzmaurice C",
+      "Akinyemiju TF",
+      "Al Lami FH"
+    ],
+    "institution": "Open-access archive",
+    "country": "Ethiopia",
+    "year": 2018,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1001/jamaoncol.2018.2706"
+  },
+  {
+    "id": 67,
+    "title": "Special Education in Kenya",
+    "authors": [
+      "Elisheba W. Kiru"
+    ],
+    "institution": "Intervention in School and Clinic",
+    "country": "Kenya",
+    "year": 2018,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.1177/1053451218767919"
+  },
+  {
+    "id": 68,
+    "title": "Internet freedom in West Africa",
+    "authors": [
+      "Richard R. Brooks",
+      "Lu Yu",
+      "Yu Fu",
+      "Oluwakemi Hambolu"
+    ],
+    "institution": "Communications of the ACM",
+    "country": "Nigeria",
+    "year": 2018,
+    "type": "Journal",
+    "topic": "Technology",
+    "url": "https://doi.org/10.1145/3199477"
+  },
+  {
+    "id": 69,
+    "title": "Look to Africa to advance artificial intelligence",
+    "authors": [
+      "Moustapha Cisse"
+    ],
+    "institution": "Nature",
+    "country": "Rwanda",
+    "year": 2018,
+    "type": "Journal",
+    "topic": "Technology",
+    "url": "https://doi.org/10.1038/d41586-018-07104-7"
+  },
+  {
+    "id": 70,
+    "title": "The One Health Concept: 10 Years Old and a Long Road Ahead",
+    "authors": [
+      "Destoumieux-Garzón D",
+      "Mavingui P",
+      "Boetsch G",
+      "Boissier J"
+    ],
+    "institution": "CNRS, Interactions Hôtes-Pathogènes-Environnements (IHPE), UMR5244, Université de Perpignan Via Domitia, Université de Montpellier, Ifremer, Montpellier, France",
+    "country": "Senegal",
+    "year": 2018,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.3389/fvets.2018.00014"
+  },
+  {
+    "id": 71,
+    "title": "Potential impact of climate change on peanut yield in Senegal, West Africa",
+    "authors": [
+      "Babacar Faye",
+      "Heidi Webber",
+      "Mbaye Diop",
+      "Mamadou L. Mbaye"
+    ],
+    "institution": "Field Crops Research",
+    "country": "Senegal",
+    "year": 2018,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1016/j.fcr.2018.01.034"
+  },
+  {
+    "id": 72,
+    "title": "Collaboration on LibGuides in public universities in South Africa",
+    "authors": [
+      "Siviwe Bangani",
+      "Veliswa Tshetsha"
+    ],
+    "institution": "Global Knowledge, Memory and Communication",
+    "country": "South Africa",
+    "year": 2018,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.1108/gkmc-11-2017-0099"
+  },
+  {
+    "id": 73,
+    "title": "Credit Risk Management and Financial Performance of Microfinance Institutions in Kampala, Uganda",
+    "authors": [
+      "Emenike O. Kalu",
+      "Bashabe Shieler",
+      "Christian U. Amu"
+    ],
+    "institution": "Independent Journal of Management &amp; Production",
+    "country": "Uganda",
+    "year": 2018,
+    "type": "Journal",
+    "topic": "Economy",
+    "url": "https://doi.org/10.14807/ijmp.v9i1.658"
+  },
+  {
+    "id": 74,
+    "title": "Global, Regional, and National Cancer Incidence, Mortality, Years of Life Lost, Years Lived With Disability, and Disability-Adjusted Life-Years for 29 Cancer Groups, 1990 to 2017: A Systematic Analysis for the Global Burden of Disease Study",
+    "authors": [
+      "Global Burden of Disease Cancer Collaboration",
+      "Fitzmaurice C",
+      "Abate D",
+      "Abbasi N"
+    ],
+    "institution": "Open-access archive",
+    "country": "Ethiopia",
+    "year": 2019,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1001/jamaoncol.2019.2996"
+  },
+  {
+    "id": 75,
+    "title": "Emerging human infectious diseases and the links to global food production",
+    "authors": [
+      "Rohr JR",
+      "Barrett CB",
+      "Civitello DJ",
+      "Craft ME"
+    ],
+    "institution": "1Department of Biological Sciences, Eck Institute for Global Health, and Environmental Change Initiative, University of Notre Dame, Notre Dame, IN USA",
+    "country": "Senegal",
+    "year": 2019,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1038/s41893-019-0293-3"
+  },
+  {
+    "id": 76,
+    "title": "Genomics of sorghum local adaptation to a parasitic plant",
+    "authors": [
+      "Bellis ES",
+      "Kelly EA",
+      "Lorts CM",
+      "Gao H"
+    ],
+    "institution": "The Pennsylvania State University, University Park, PA 16802; ebellis@astate",
+    "country": "Mali",
+    "year": 2020,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1073/pnas.1908707117"
+  },
+  {
+    "id": 77,
+    "title": "Towards a large-scale integration of renewable energies in Morocco",
+    "authors": [
+      "M. Boulakhbar",
+      "B. Lebrouhi",
+      "T. Kousksou",
+      "S. Smouh"
+    ],
+    "institution": "Journal of Energy Storage",
+    "country": "Morocco",
+    "year": 2020,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1016/j.est.2020.101806"
+  },
+  {
+    "id": 78,
+    "title": "TRY plant trait database - enhanced coverage and open access",
+    "authors": [
+      "Kattge J",
+      "Bönisch G",
+      "Díaz S",
+      "Lavorel S"
+    ],
+    "institution": "Max Planck Institute for Biogeochemistry, Jena, Germany",
+    "country": "Senegal",
+    "year": 2020,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1111/gcb.14904"
+  },
+  {
+    "id": 79,
+    "title": "The 2020 report of The Lancet Countdown on health and climate change: responding to converging crises",
+    "authors": [
+      "Watts N",
+      "Amann M",
+      "Arnell N",
+      "Ayeb-Karlsson S"
+    ],
+    "institution": "Institute for Global Health, University College London, London, UK",
+    "country": "Kenya",
+    "year": 2021,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1016/s0140-6736(20)32290-x"
+  },
+  {
+    "id": 80,
+    "title": "The 2021 report of the Lancet Countdown on health and climate change: code red for a healthy future",
+    "authors": [
+      "Romanello M",
+      "McGushin A",
+      "Di Napoli C",
+      "Drummond P"
+    ],
+    "institution": "Institute for Global Health, University College London, London, UK",
+    "country": "Kenya",
+    "year": 2021,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1016/s0140-6736(21)01787-6"
+  },
+  {
+    "id": 81,
+    "title": "The effects on public health of climate change adaptation responses: a systematic review of evidence from low- and middle-income countries",
+    "authors": [
+      "Scheelbeek PFD",
+      "Dangour AD",
+      "Jarmul S",
+      "Turner G"
+    ],
+    "institution": "Centre on Climate Change and Planetary Health, London School of Hygiene and Tropical Medicine, London, United Kingdom",
+    "country": "Mali",
+    "year": 2021,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1088/1748-9326/ac092c"
+  },
+  {
+    "id": 82,
+    "title": "Liberal Education in Nigeria",
+    "authors": [
+      "Robert Cermak"
+    ],
+    "institution": "Journal of Comparative &amp; International Higher Education",
+    "country": "Nigeria",
+    "year": 2021,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.32674/jcihe.v12i6s1.2946"
+  },
+  {
+    "id": 83,
+    "title": "Trade Openness and the Development of Informal Economy in Enugu State, Nigeria",
+    "authors": [
+      "Idoko Cordelia Ozoemena",
+      "Ohabuenyi Jonas",
+      "Ozor Adanne Chioma"
+    ],
+    "institution": "The Journal of Social Sciences Research",
+    "country": "Nigeria",
+    "year": 2021,
+    "type": "Journal",
+    "topic": "Economy",
+    "url": "https://doi.org/10.32861/jssr.73.126.134"
+  },
+  {
+    "id": 84,
+    "title": "The Lancet Commission on diagnostics: transforming access to diagnostics",
+    "authors": [
+      "Fleming KA",
+      "Horton S",
+      "Wilson ML",
+      "Atun R"
+    ],
+    "institution": "Green Templeton College, University of Oxford, Oxford, UK",
+    "country": "Tanzania",
+    "year": 2021,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1016/s0140-6736(21)00673-5"
+  },
+  {
+    "id": 85,
+    "title": "Global, regional, and national disease burden estimates of acute lower respiratory infections due to respiratory syncytial virus in children younger than 5 years in 2019: a systematic analysis",
+    "authors": [
+      "Li Y",
+      "Wang X",
+      "Blau DM",
+      "Caballero MT"
+    ],
+    "institution": "School of Public Health, Nanjing Medical University, Nanjing, China; Centre for Global Health, Usher Institute, University of Edinburgh, Edinburgh, UK",
+    "country": "Ghana",
+    "year": 2022,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1016/s0140-6736(22)00478-0"
+  },
+  {
+    "id": 86,
+    "title": "Mobile Money and Sustainability of Registered Commercial Banks in Kenya",
+    "authors": [
+      "Patrick Mwangi Wanjiru",
+      "Agnes Ndida Mutiso",
+      "Mary Maina"
+    ],
+    "institution": "International Journal of Business and Management Review",
+    "country": "Kenya",
+    "year": 2022,
+    "type": "Journal",
+    "topic": "Economy",
+    "url": "https://doi.org/10.37745/ijbmr.2013/vol10n71928"
+  },
+  {
+    "id": 87,
+    "title": "Support trees in vanilla agroforests of Madagascar: diversity, composition and origin",
+    "authors": [
+      "J. Osewold",
+      "Y. Korol",
+      "K. Osen",
+      "M. R. Soazafy"
+    ],
+    "institution": "Agroforestry Systems",
+    "country": "Madagascar",
+    "year": 2022,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1007/s10457-022-00733-y"
+  },
+  {
+    "id": 88,
+    "title": "Mobile internet adoption in West Africa",
+    "authors": [
+      "Rogelio Granguillhome Ochoa",
+      "Samantha Lach",
+      "Takaaki Masaki",
+      "Carlos Rodríguez-Castelán"
+    ],
+    "institution": "Technology in Society",
+    "country": "Nigeria",
+    "year": 2022,
+    "type": "Journal",
+    "topic": "Technology",
+    "url": "https://doi.org/10.1016/j.techsoc.2021.101845"
+  },
+  {
+    "id": 89,
+    "title": "Millet and sorghum yield simulations under climate change scenarios in Senegal",
+    "authors": [
+      "Adama Faye",
+      "Ibrahima Camara",
+      "Mbaye Diop",
+      "Amadou OuryDiallo"
+    ],
+    "institution": "Regional Environmental Change",
+    "country": "Senegal",
+    "year": 2022,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1007/s10113-022-01940-0"
+  },
+  {
+    "id": 90,
+    "title": "The Lancet Global Health Commission on financing primary health care: putting people at the centre",
+    "authors": [
+      "Hanson K",
+      "Brikci N",
+      "Erlangga D",
+      "Alebachew A"
+    ],
+    "institution": "London School of Hygiene and Tropical Medicine, London, UK",
+    "country": "Tanzania",
+    "year": 2022,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1016/s2214-109x(22)00005-5"
+  },
+  {
+    "id": 91,
+    "title": "A Model for Sustainable Adoption of Solar Photovoltaic Technology in Tanzania",
+    "authors": [
+      "J. Raymond",
+      "J. H. Kihedu",
+      "C. Z. M. Kimambo"
+    ],
+    "institution": "Tanzania Journal of Engineering and Technology",
+    "country": "Tanzania",
+    "year": 2022,
+    "type": "Journal",
+    "topic": "Technology",
+    "url": "https://doi.org/10.52339/tjet.v41i2.776"
+  },
+  {
+    "id": 92,
+    "title": "Infectious Diseases and Climate Change in Morocco",
+    "authors": [
+      "Addi RA",
+      "Benksim A",
+      "Cherkaoui M"
+    ],
+    "institution": "Suntext Review of Case Reports &amp; Images",
+    "country": "Morocco",
+    "year": 2023,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.51737/2766-4589.2023.087"
+  },
+  {
+    "id": 93,
+    "title": "Digital Banking Technology and Financial Inclusion in Nigeria",
+    "authors": [
+      "Marshal Iwedi"
+    ],
+    "institution": "DS Journal of Digital Science and Technology",
+    "country": "Nigeria",
+    "year": 2023,
+    "type": "Journal",
+    "topic": "Technology",
+    "url": "https://doi.org/10.59232/dst-v2i3p102"
+  },
+  {
+    "id": 94,
+    "title": "Global, regional, and national burden of stroke and its risk factors, 1990-2021: a systematic analysis for the Global Burden of Disease Study 2021",
+    "authors": [
+      "GBD 2021 Stroke Risk Factor Collaborators"
+    ],
+    "institution": "Open-access archive",
+    "country": "Ghana",
+    "year": 2024,
+    "type": "Journal",
+    "topic": "Health",
+    "url": "https://doi.org/10.1016/s1474-4422(24)00369-7"
+  },
+  {
+    "id": 95,
+    "title": "Translation and Validation of an Epilepsy Screening Instrument in Two Ghanaian Languages",
+    "authors": [
+      "Darkwa EK",
+      "Asiamah S",
+      "Awini E",
+      "Sottie C"
+    ],
+    "institution": "Open-access archive",
+    "country": "Ghana",
     "year": 2024,
     "type": "Preprint",
+    "topic": "Education",
+    "url": "https://doi.org/10.1101/2024.06.01.24306858"
+  },
+  {
+    "id": 96,
+    "title": "Africa Dreams of Artificial Intelligence",
+    "authors": [
+      "Helen Titilola Olojede",
+      "Felix Kayode Olakulehin"
+    ],
+    "institution": "Journal of Ethics in Higher Education",
+    "country": "Rwanda",
+    "year": 2024,
+    "type": "Journal",
+    "topic": "Technology",
+    "url": "https://doi.org/10.26034/fr.jehe.2024.6869"
+  },
+  {
+    "id": 97,
+    "title": "Credit Recovery Policy And Financial Performance Of Microfinance Institutions In Uganda. A case Study Of Pride Microfinance Kampala Branch",
+    "authors": [
+      "Ariyo Gracious Kazaara"
+    ],
+    "institution": "Metropolitan Journal of Academic Multidisciplinary Research",
+    "country": "Uganda",
+    "year": 2024,
+    "type": "Journal",
+    "topic": "Economy",
+    "url": "https://doi.org/10.68598/mjamr.1236"
+  },
+  {
+    "id": 98,
+    "title": "Student’s attitudes towards entrepreneurship education in Botswana",
+    "authors": [
+      "Gracious Keneilwe Ntsimanyane",
+      "Ravinder Rena"
+    ],
+    "institution": "Rajagiri Journal Of Social Development",
+    "country": "Botswana",
+    "year": 2025,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.5958/2583-7087.2025.00001.8"
+  },
+  {
+    "id": 99,
+    "title": "Decolonizing theological education in Ghana",
+    "authors": [
+      "D. Awuah-Gyawu"
+    ],
+    "institution": "Acta Theologica",
+    "country": "Ghana",
+    "year": 2025,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.38140/at.v45i2.8486"
+  },
+  {
+    "id": 100,
+    "title": "Weak evaporative cooling capacity and body size shape thermal limits in tropical montane forest birds",
+    "authors": [
+      "Pacioni C",
+      "Xu R",
+      "Apfelbeck B",
+      "Verbruggen F"
+    ],
+    "institution": "Open-access archive",
+    "country": "Kenya",
+    "year": 2025,
+    "type": "Preprint",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1101/2025.11.11.687810"
+  },
+  {
+    "id": 101,
+    "title": "Preserving Coastal Heritage: A Review of Climate Adaptation Strategies on Ilha de Moçambique (Mozambique)",
+    "authors": [
+      "Cristiana Valente Monteiro",
+      "Francesca Dal Cin",
+      "Luís Lage",
+      "Sérgio Barreiros Proença"
+    ],
+    "institution": "Land",
+    "country": "Mozambique",
+    "year": 2025,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.3390/land14091917"
+  },
+  {
+    "id": 102,
+    "title": "Politics of Education in Nigeria",
+    "authors": [
+      "Vitalis Ikechukwu Ugwu"
+    ],
+    "institution": "Indonesian Journal of Education and Social Sciences",
+    "country": "Nigeria",
+    "year": 2025,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.56916/ijess.v4i2.1170"
+  },
+  {
+    "id": 103,
+    "title": "Gender Inclusion: Informal Economy and Economic Empowerment in Nigeria",
+    "authors": [
+      "KALU, Peters"
+    ],
+    "institution": "International Journal of Research and Innovation in Social Science",
+    "country": "Nigeria",
+    "year": 2025,
+    "type": "Journal",
+    "topic": "Economy",
+    "url": "https://doi.org/10.47772/ijriss.2025.91100135"
+  },
+  {
+    "id": 104,
+    "title": "Equitable intelligence for Africa: strengthening global health artificial intelligence (AI) governance",
+    "authors": [
+      "Luchuo Engelbert Bain",
+      "Basile Njei"
+    ],
+    "institution": "Pan African Medical Journal",
+    "country": "Rwanda",
+    "year": 2025,
+    "type": "Journal",
+    "topic": "Technology",
+    "url": "https://doi.org/10.11604/pamj.2025.52.179.50386"
+  },
+  {
+    "id": 105,
+    "title": "Smart universities: Adaption challenges for Historically black universities in South Africa: A concept overview",
+    "authors": [
+      "Dr. Victor H Mlambo",
+      "Dr. Hlanganani Mnguni"
+    ],
+    "institution": "NUST Journal of Social Sciences and Humanities",
+    "country": "South Africa",
+    "year": 2025,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.51732/njssh.v10i2.220"
+  },
+  {
+    "id": 106,
+    "title": "Global burden of 292 causes of death in 204 countries and territories and 660 subnational locations, 1990-2023: a systematic analysis for the Global Burden of Disease Study 2023",
+    "authors": [
+      "GBD 2023 Causes of Death Collaborators"
+    ],
+    "institution": "Open-access archive",
+    "country": "Tanzania",
+    "year": 2025,
+    "type": "Journal",
     "topic": "Health",
-    "url": "https://www.ajol.info"
+    "url": "https://doi.org/10.1016/s0140-6736(25)01917-8"
+  },
+  {
+    "id": 107,
+    "title": "Kenya Institute of Special Education and the transformation of teacher education in Kenya, 1986–2019",
+    "authors": [
+      "Rasto Olocho",
+      "Joseph Wamocha Nasongo",
+      "Eunice Kanaga Majanga",
+      "Barasa Samson Omachar"
+    ],
+    "institution": "African Journal of Empirical Research",
+    "country": "Kenya",
+    "year": 2026,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.51867/ajernet.7.4.57"
+  },
+  {
+    "id": 108,
+    "title": "Mobile Money Agency and Financial Inclusion in Embakasi South Constituency – Nairobi, Kenya",
+    "authors": [
+      "Stephen Peter"
+    ],
+    "institution": "IJARKE Business &amp; Management Journal",
+    "country": "Kenya",
+    "year": 2026,
+    "type": "Journal",
+    "topic": "Economy",
+    "url": "https://doi.org/10.32898/ibmj.01/9.1article03"
+  },
+  {
+    "id": 109,
+    "title": "The Nexus of Climate Change, Renewable Energy, and Agricultural Development in Morocco",
+    "authors": [
+      "Khalid Alfidi",
+      "Abdelkader El Moutaoukil"
+    ],
+    "institution": "Statistics, Politics and Policy",
+    "country": "Morocco",
+    "year": 2026,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1515/spp-2026-0019"
+  },
+  {
+    "id": 110,
+    "title": "Conservation Practices for Climate-Driven Drought Adaptation Under Smallholder Farming Systems in Southern Mozambique: A Systematic Review",
+    "authors": [
+      "Aires Adriano Mavulula",
+      "Tesfay Araya",
+      "Luis Artur",
+      "Jone Lucas Medja Ussalu"
+    ],
+    "institution": "Sustainability",
+    "country": "Mozambique",
+    "year": 2026,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.3390/su18052525"
+  },
+  {
+    "id": 111,
+    "title": "Rethinking Digital Technology Integration in Secondary School Chemistry Education in Nigeria",
+    "authors": [
+      "Bello Abubakar Shola",
+      "Salman Saka Ishola",
+      "Abdulmuhsin Ibrahim"
+    ],
+    "institution": "Journal of Eurasian Social Sciences",
+    "country": "Nigeria",
+    "year": 2026,
+    "type": "Journal",
+    "topic": "Technology",
+    "url": "https://doi.org/10.68283/jess.v1.i2.a09"
+  },
+  {
+    "id": 112,
+    "title": "DETERMINANTS OF DIGITAL TECHNOLOGY ADOPTION IN FACILITY MANAGEMENT PRACTICE IN ABUJA, NIGERIA",
+    "authors": [
+      "AYODELE KAYODE DAVID",
+      "NASIRU M. IDRIS",
+      "EDO OGA OJOKO"
+    ],
+    "institution": "International Journal of Built Environment and Earth Science",
+    "country": "Nigeria",
+    "year": 2026,
+    "type": "Journal",
+    "topic": "Technology",
+    "url": "https://doi.org/10.70382/tijbees.v12i4.089"
+  },
+  {
+    "id": 113,
+    "title": "Temperature extremes constrain climate-sensitive life traits and reveal genetic correlates of thermal tolerance in the malaria mosquito Anopheles coluzzii",
+    "authors": [
+      "Abdulrahman HA",
+      "Aminu U",
+      "Kadir HE",
+      "Mukhtar MM"
+    ],
+    "institution": "Open-access archive",
+    "country": "Nigeria",
+    "year": 2026,
+    "type": "Preprint",
+    "topic": "Health",
+    "url": "https://doi.org/10.21203/rs.3.rs-10993899/v1"
+  },
+  {
+    "id": 114,
+    "title": "Drama and the Challenges of Artificial Intelligence in Africa",
+    "authors": [
+      "Drissa Sanogo"
+    ],
+    "institution": "Humanities and Social Sciences",
+    "country": "Rwanda",
+    "year": 2026,
+    "type": "Journal",
+    "topic": "Technology",
+    "url": "https://doi.org/10.11648/j.hss.20261402.24"
+  },
+  {
+    "id": 115,
+    "title": "Climate change will limit the potential for intensification in Senegal",
+    "authors": [
+      "A Mbengue",
+      "C A Midingoyi",
+      "G N Falconnier",
+      "R Lguensat"
+    ],
+    "institution": "Environmental Research Communications",
+    "country": "Senegal",
+    "year": 2026,
+    "type": "Journal",
+    "topic": "Climate",
+    "url": "https://doi.org/10.1088/2515-7620/ae59f4"
+  },
+  {
+    "id": 116,
+    "title": "Techno-social systems and readiness for energy transition: solar mini-grids in Tanzania",
+    "authors": [
+      "Gussai H. Sheikheldin",
+      "Musambya Mutambala"
+    ],
+    "institution": "Climate and Development",
+    "country": "Tanzania",
+    "year": 2026,
+    "type": "Journal",
+    "topic": "Technology",
+    "url": "https://doi.org/10.1080/17565529.2026.2631125"
+  },
+  {
+    "id": 117,
+    "title": "Dynamic Capabilities and Firm Innovation of Tier IV Microfinance Institutions in Uganda",
+    "authors": [
+      "Grace Mbabazi",
+      "Nixon Kamukama",
+      "Frederick Kijjambu",
+      "John Rwakihembo"
+    ],
+    "institution": "American Journal of Finance",
+    "country": "Uganda",
+    "year": 2026,
+    "type": "Journal",
+    "topic": "Economy",
+    "url": "https://doi.org/10.47672/ajf.2953"
+  },
+  {
+    "id": 118,
+    "title": "STEM education in Zambia",
+    "authors": [
+      "Bentry Nkhata",
+      "Kabunga Nachiyunde",
+      "Patricia P. Nalube",
+      "Zanzini B. Ndhlovu"
+    ],
+    "institution": "African Journal of Teacher Education and Development",
+    "country": "Zambia",
+    "year": 2026,
+    "type": "Journal",
+    "topic": "Education",
+    "url": "https://doi.org/10.4102/ajoted.v5i1.170"
+  },
+  {
+    "id": 119,
+    "title": "Agriculture-driven land transformation: Predicting future land use changes in Makoni District, Zimbabwe using landsat data and cellular automata",
+    "authors": [
+      "Nobert Tafadzwa Mukomberanwa",
+      "Nicole Madenga",
+      "Honest Komborero Madamombe"
+    ],
+    "institution": "Sustainable Environment",
+    "country": "Zimbabwe",
+    "year": 2026,
+    "type": "Journal",
+    "topic": "Agriculture",
+    "url": "https://doi.org/10.1080/27658511.2026.2633480"
   }
 ]
